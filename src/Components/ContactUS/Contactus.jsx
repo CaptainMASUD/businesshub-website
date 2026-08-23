@@ -523,7 +523,7 @@ export default function ContactPage() {
 
             <div className="h-[420px] w-full">
               <iframe
-                title="Business Hub Location Map"
+                title="Business Hub BD Location Map"
                 src="https://maps.google.com/maps?q=House%2072%2FB%2C%20Malibagh%20Chowdhurypara%2C%20Dhaka-1219%2C%20Bangladesh&t=&z=16&ie=UTF8&iwloc=&output=embed"
                 className="h-full w-full border-0"
                 loading="lazy"

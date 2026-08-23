@@ -9,6 +9,7 @@ import React, {
 } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
+import { Cormorant_Garamond } from "next/font/google";
 import {
   FaArrowRight,
   FaCheckCircle,
@@ -33,6 +34,9 @@ import {
   FaCloud,
   FaUsers,
   FaLayerGroup,
+  FaMobileAlt,
+  FaTools,
+  FaBrain,
 } from "react-icons/fa";
 import { FaRegFaceSmileBeam } from "react-icons/fa6";
 import araTechnologiesLogo from "@/collaboration/ara_technologies_logo-removebg-preview.png";
@@ -49,6 +53,14 @@ import salamShippingLogo from "@/collaboration/Salam_Shipping-removebg-preview.p
 import vogueLogo from "@/collaboration/Vogue-removebg-preview.png";
 import { getBusinessModuleHref } from "@/utils/businessModules";
 
+const editorialAccent = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+
 const fadeUp = {
   hidden: { opacity: 0, y: 34 },
   visible: { opacity: 1, y: 0 },
@@ -56,6 +68,12 @@ const fadeUp = {
 
 const heroImageUrl =
   "https://res.cloudinary.com/dwj5oqpqz/image/upload/f_auto,q_auto,w_1920/v1782927971/ChatGPT_Image_Jul_1_2026_11_44_44_PM_jxqeqr.png";
+
+const suiteLogoUrl =
+  "https://res.cloudinary.com/dwj5oqpqz/image/upload/v1786955963/photo_2026-08-17_14-39-11_hhdmaf.jpg";
+
+const suiteLiteLogoUrl =
+  "https://res.cloudinary.com/dwj5oqpqz/image/upload/v1786956112/ChatGPT_Image_Aug_17_2026_02_26_50_PM_2_qo7cc5.png";
 
 const animatedWords = [
   "ERP Systems",
@@ -96,39 +114,45 @@ const businessHighlights = [
 const services = [
   {
     title: "ERP Solutions",
-    desc: "Manage departments, users, approvals, reports, and operations from one connected platform.",
+    desc: "Connected ERP systems for finance, HR, inventory, sales, procurement, operations, approvals and reporting.",
     icon: FaDatabase,
     accent: "#1D4ED8",
   },
   {
-    title: "CRM Systems",
-    desc: "Track leads, customers, follow-ups, pipelines, reminders, and sales team activity.",
-    icon: FaUsersCog,
+    title: "Custom Software",
+    desc: "Purpose-built software shaped around your workflow, users, business rules, automation and reporting needs.",
+    icon: FaLayerGroup,
     accent: "#0F172A",
   },
   {
-    title: "Inventory & POS",
-    desc: "Control sales, stock, barcode, billing, branches, purchases, and daily reports.",
-    icon: FaCashRegister,
+    title: "Web Development",
+    desc: "Fast, responsive and scalable websites and web applications designed for performance, usability and growth.",
+    icon: FaLaptopCode,
     accent: "#2563EB",
   },
   {
-    title: "Payroll Software",
-    desc: "Automate salary, attendance, employee records, HR tasks, and payroll reporting.",
+    title: "App Development",
+    desc: "Modern mobile applications with practical user experiences, secure APIs and reliable business integrations.",
+    icon: FaMobileAlt,
+    accent: "#4F46E5",
+  },
+  {
+    title: "IT Consultancy",
+    desc: "Technology planning, architecture guidance and digital transformation support for better business decisions.",
     icon: FaHandshake,
     accent: "#0F172A",
   },
   {
-    title: "Accounting Solutions",
-    desc: "Manage invoices, expenses, ledgers, cash flow, due payments, and financial summaries.",
-    icon: FaCalculator,
-    accent: "#1E40AF",
+    title: "IT Maintenance",
+    desc: "Ongoing maintenance, upgrades, troubleshooting, optimization and technical support for your digital systems.",
+    icon: FaTools,
+    accent: "#334155",
   },
   {
-    title: "Website Design",
-    desc: "Build fast, premium business websites with clean UI and strong conversion focus.",
-    icon: FaLaptopCode,
-    accent: "#334155",
+    title: "AI & ML",
+    desc: "Practical AI and machine-learning solutions for automation, intelligent insights, prediction and smarter workflows.",
+    icon: FaBrain,
+    accent: "#6D28D9",
   },
 ];
 
@@ -468,26 +492,80 @@ const problemCards = [
   },
 ];
 
+const businessProducts = [
+  {
+    key: "suite",
+    tab: "SUITE",
+    label: "Business Hub SUITE",
+    badge: "Complete ERP",
+    logo: suiteLogoUrl,
+    headline: "Complete ERP. Intelligent automation.",
+    description:
+      "Built for growing and enterprise businesses that need departments, finance, people, sales, inventory, procurement and operations connected in one scalable ERP ecosystem.",
+    audience: "Growing & enterprise businesses",
+    modules: [
+      "HR & Payroll",
+      "CRM & Sales",
+      "Purchase & Supplier",
+      "Inventory & Warehouse",
+      "Accounting & Finance",
+      "Projects & Operations",
+    ],
+    automationFlow: [
+      "Sale created",
+      "Inventory updated",
+      "Invoice generated",
+      "Accounting posted",
+      "Dashboard refreshed",
+    ],
+    cta: "Request SUITE Demo",
+  },
+  {
+    key: "suite-lite",
+    tab: "SUITE LITE",
+    label: "Business Hub SUITE LITE",
+    badge: "SME ERP",
+    logo: suiteLiteLogoUrl,
+    headline: "Essential ERP. Built for SMEs.",
+    description:
+      "A simpler business management experience for SMEs that need the essential tools to run daily operations without the complexity of a full enterprise ERP.",
+    audience: "Small & medium-sized businesses",
+    modules: [
+      "Employee Management",
+      "Payroll",
+      "Inventory",
+      "Supplier & Purchase",
+      "Sales",
+      "Basic–Medium Accounting",
+    ],
+    automationFlow: [
+      "Purchase recorded",
+      "Stock updated",
+      "Supplier balance updated",
+      "Cash & bank synced",
+      "Reports refreshed",
+    ],
+    cta: "Request SUITE LITE Demo",
+  },
+];
+
 const chooseUs = [
   {
     title: "Built Around Your Business",
     desc: "We design software based on your real workflow, not random templates.",
     label: "Custom workflow",
-    number: "01",
     icon: FaBoxes,
   },
   {
     title: "Secure & Reliable",
     desc: "Your users, data, reports, and business records stay protected.",
     label: "Protected system",
-    number: "02",
     icon: FaShieldAlt,
   },
   {
     title: "Launch Ready Solution",
     desc: "Clean UI, practical features, and smooth delivery for your team.",
     label: "Ready to use",
-    number: "03",
     icon: FaRocket,
   },
 ];
@@ -496,7 +574,7 @@ const reviews = [
   {
     name: "Rahman Traders",
     role: "Retail Business",
-    text: "Business Hub helped us manage sales, stock, and reports from one clean dashboard.",
+    text: "Business Hub BD helped us manage sales, stock, and reports from one clean dashboard.",
   },
   {
     name: "Prime Distribution",
@@ -514,62 +592,64 @@ const HeroWordAnimation = React.memo(function HeroWordAnimation() {
   const [activeWord, setActiveWord] = useState(0);
 
   useEffect(() => {
-    const timer = setInterval(() => {
+    const timer = window.setInterval(() => {
       setActiveWord((prev) => (prev + 1) % animatedWords.length);
-    }, 2300);
+    }, 2400);
 
-    return () => clearInterval(timer);
+    return () => window.clearInterval(timer);
   }, []);
 
   return (
-    <AnimatePresence mode="wait">
-      <motion.span
-        key={animatedWords[activeWord]}
-        initial={{ y: 18, opacity: 0, filter: "blur(8px)" }}
-        animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-        exit={{ y: -18, opacity: 0, filter: "blur(8px)" }}
-        transition={{
-          duration: 0.42,
-          ease: [0.22, 1, 0.36, 1],
-        }}
-        className="hero-animated-word hero-word-gradient font-extrabold"
-      >
-        {animatedWords[activeWord]}
-      </motion.span>
-    </AnimatePresence>
+    <div className="relative mx-auto mt-2 flex h-[3.7rem] w-[min(94vw,760px)] items-center justify-center overflow-hidden sm:h-[4.8rem] lg:h-[6rem]">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={animatedWords[activeWord]}
+          initial={{ y: 22, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: -22, opacity: 0 }}
+          transition={{
+            duration: 0.42,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="absolute inset-0 flex items-center justify-center whitespace-nowrap text-center text-[clamp(2.45rem,5.45vw,5.65rem)] font-bold leading-[0.94] tracking-[-0.065em] text-[#1D4ED8]"
+        >
+          {animatedWords[activeWord]}
+        </motion.span>
+      </AnimatePresence>
+    </div>
   );
 });
 
 const HeroSection = React.memo(function HeroSection() {
   return (
     <section
-      className="relative min-h-[620px] overflow-hidden bg-cover bg-center bg-no-repeat px-5 pb-8 pt-[96px] sm:min-h-[660px] sm:px-6 sm:pt-[108px] lg:min-h-[700px] lg:px-8 lg:pt-[112px]"
-      style={{ backgroundImage: `url(${heroImageUrl})` }}
+      className="relative isolate min-h-[650px] overflow-hidden bg-[#F8FAFC] px-5 pb-8 pt-[102px] sm:min-h-[690px] sm:px-6 sm:pt-[112px] lg:min-h-[720px] lg:px-8 lg:pt-[118px]"
+      style={{
+        backgroundImage: `url(${heroImageUrl})`,
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+        backgroundSize: "cover",
+      }}
     >
-      <div className="relative z-10 mx-auto flex min-h-[470px] w-full max-w-7xl items-center justify-center">
-        <div className="mx-auto max-w-6xl text-center">
-         
+      <div className="absolute inset-0 -z-10 bg-white/20" aria-hidden="true" />
 
-          <h1 className="hero-title-readable mx-auto max-w-7xl whitespace-normal text-center text-[2.3rem] font-semibold leading-[0.98] tracking-[-0.075em] text-[#07111F] sm:text-[3.8rem] lg:whitespace-nowrap lg:text-[5rem] xl:text-[5.35rem]">
+      <div className="relative z-10 mx-auto flex min-h-[500px] w-full max-w-7xl items-center justify-center">
+        <div className="mx-auto w-full max-w-6xl text-center">
+          <h1 className="mx-auto max-w-6xl text-center text-[2.65rem] font-semibold leading-[0.98] tracking-[-0.065em] text-[#07111F] sm:text-[4rem] lg:text-[5.1rem] xl:text-[5.45rem]">
             Build smarter business with
           </h1>
 
-          <div className="mt-2 flex justify-center">
-            <span className="hero-word-frame">
-              <HeroWordAnimation />
-            </span>
-          </div>
+          <HeroWordAnimation />
 
-          <p className="hero-copy-readable mx-auto mt-6 max-w-2xl text-center text-base font-bold leading-8 text-[#1E293B] sm:text-lg">
-            Business Hub creates ERP, CRM, POS, payroll, accounting and custom
-            website systems that help companies manage operations with clarity,
-            speed and better control.
+          <p className="mx-auto mt-6 max-w-2xl text-center text-[15px] font-semibold leading-7 text-[#334155] sm:text-lg sm:leading-8">
+            Business Hub BD connects ERP, CRM, POS, payroll, accounting and custom
+            digital systems so your team can work with more clarity, speed and control.
           </p>
 
-          <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
               href="#contact"
-              className="premium-button brand-gradient blue-glow inline-flex w-full items-center justify-center gap-3 rounded-full border border-[#60A5FA]/40 px-7 py-3.5 text-sm font-extrabold text-white transition hover:-translate-y-0.5 sm:w-auto sm:text-base"
+              className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#4F46E5] px-7 py-3.5 text-sm font-bold text-white shadow-[0_16px_38px_rgba(79,70,229,0.22)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#4338CA] sm:w-auto sm:text-base"
             >
               Book Free Demo
               <FaArrowRight className="text-sm" />
@@ -577,7 +657,7 @@ const HeroSection = React.memo(function HeroSection() {
 
             <a
               href="#services"
-              className="premium-button inline-flex w-full items-center justify-center gap-3 rounded-full border border-[#D8E2F0] bg-white/88 px-7 py-3.5 text-sm font-extrabold text-[#0F172A] shadow-[0_14px_28px_rgba(15,23,42,0.10)] backdrop-blur-md transition hover:-translate-y-0.5 hover:border-[#1D4ED8] hover:text-[#1D4ED8] sm:w-auto sm:text-base"
+              className="inline-flex w-full items-center justify-center gap-3 rounded-full border border-[#D8E2F0] bg-white/90 px-7 py-3.5 text-sm font-bold text-[#0F172A] shadow-[0_14px_28px_rgba(15,23,42,0.08)] backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-[#4F46E5] hover:text-[#1D4ED8] sm:w-auto sm:text-base"
             >
               View Services
               <FaLayerGroup className="text-sm" />
@@ -586,23 +666,39 @@ const HeroSection = React.memo(function HeroSection() {
         </div>
       </div>
 
-      <div className="hero-marquee relative z-10 mx-auto mt-3 w-full max-w-7xl overflow-hidden rounded-full border border-white/70 bg-white/54 px-4 py-3 shadow-[0_16px_40px_rgba(15,23,42,0.05)] backdrop-blur-md">
-        <div className="hero-marquee-track">
-          {[...heroMarqueeItems, ...heroMarqueeItems].map((item, index) => {
-            const Icon = item.icon;
+      <div
+        className="relative z-10 mx-auto mt-4 w-full max-w-7xl overflow-hidden rounded-full border border-white/80 bg-white/72 px-4 py-3 shadow-[0_16px_40px_rgba(15,23,42,0.05)] backdrop-blur-md"
+        style={{
+          WebkitMaskImage:
+            "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
+          maskImage:
+            "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
+        }}
+      >
+        <div className="hero-marquee-track flex w-max items-center">
+          {[0, 1].map((groupIndex) => (
+            <div
+              key={`hero-marquee-group-${groupIndex}`}
+              className="flex shrink-0 items-center gap-10 pr-10 sm:gap-14 sm:pr-14"
+              aria-hidden={groupIndex === 1 ? true : undefined}
+            >
+              {heroMarqueeItems.map((item) => {
+                const Icon = item.icon;
 
-            return (
-              <div
-                key={`${item.name}-${index}`}
-                className="flex shrink-0 items-center gap-2.5 text-[#0F172A]"
-              >
-                <Icon className="text-xl text-[#1D4ED8] sm:text-2xl" />
-                <span className="text-lg font-extrabold tracking-[-0.05em] sm:text-xl">
-                  {item.name}
-                </span>
-              </div>
-            );
-          })}
+                return (
+                  <div
+                    key={`${groupIndex}-${item.name}`}
+                    className="flex shrink-0 items-center gap-2.5 text-[#0F172A]"
+                  >
+                    <Icon className="text-lg text-[#1D4ED8] sm:text-xl" />
+                    <span className="text-base font-bold tracking-[-0.025em] sm:text-lg">
+                      {item.name}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -758,7 +854,7 @@ const ProblemCarousel = React.memo(function ProblemCarousel() {
             transition={{ duration: 0.6 }}
             className="max-w-2xl"
           >
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.28em] text-[#1D4ED8] sm:text-sm">
+            <p className="mb-3 text-xs font-bold uppercase text-[#1D4ED8] sm:text-sm">
               The Problem
             </p>
 
@@ -824,7 +920,7 @@ const ProblemCarousel = React.memo(function ProblemCarousel() {
               <div className="bg-white p-5">
                 <div className="mb-4 h-1 w-10 rounded-full bg-[#1D4ED8]" />
 
-                <h3 className="text-xl font-extrabold tracking-[-0.045em] text-[#0F172A]">
+                <h3 className="text-xl font-bold tracking-[-0.045em] text-[#0F172A]">
                   {item.title}
                 </h3>
 
@@ -839,6 +935,451 @@ const ProblemCarousel = React.memo(function ProblemCarousel() {
     </section>
   );
 });
+
+
+const ProductBrandName = React.memo(function ProductBrandName({
+  isLite = false,
+  className = "",
+}) {
+  return (
+    <span className={`inline-flex flex-wrap items-center gap-2 ${className}`}>
+      <span className="text-[#0B1324]">Business Hub</span>
+      <span className="text-[#1D4ED8]">SUITE</span>
+      {isLite && (
+        <span className="inline-flex rounded-full bg-[#6D28D9] px-2.5 py-1 text-[0.42em] font-bold leading-none text-white">
+          LITE
+        </span>
+      )}
+    </span>
+  );
+});
+
+const ProductExperienceSection = React.memo(function ProductExperienceSection() {
+  const bannerImages = {
+    suite:
+      "https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=1800",
+    "suite-lite":
+      "https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1800",
+  };
+
+  const productMeta = {
+    suite: {
+      shortLabel: "Complete ERP",
+      introLine: "For growing and enterprise businesses",
+      introCopy:
+        "Connect departments, automate routine work and manage the business from one ERP.",
+      highlights: ["All ERP modules", "Advanced automation", "Built to scale"],
+      imageTitle: "One connected ERP ecosystem",
+      imageCopy: "People, operations and finance working through one system.",
+      flowTitle: "Your core modules stay connected",
+      flowCopy:
+        "A single action can update the next parts of the process automatically.",
+    },
+    "suite-lite": {
+      shortLabel: "SME ERP",
+      introLine: "For small and medium-sized businesses",
+      introCopy:
+        "Run the essentials with a simpler ERP that is easier to set up, learn and use.",
+      highlights: ["Essential modules", "Faster setup", "Simpler workflows"],
+      imageTitle: "Focused business management",
+      imageCopy: "The daily tools SMEs need, kept simple and connected.",
+      flowTitle: "The essentials, without enterprise complexity",
+      flowCopy:
+        "Keep routine business updates connected without adding enterprise-level complexity.",
+    },
+  };
+
+  return (
+    <section id="products" className="overflow-hidden bg-white">
+      {/* Product introduction */}
+      <div className="border-y border-[#E2E8F0] px-5 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <div className="mx-auto max-w-7xl">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="mx-auto max-w-5xl text-center"
+          >
+            <h2 className="mx-auto mt-0 max-w-5xl text-[2.15rem] font-semibold leading-[1.02] tracking-[-0.045em] text-[#0B1324] sm:text-[3rem] lg:text-[3.85rem]">
+              Meet{" "}
+              <span
+                className={`${editorialAccent.className} relative inline-block font-semibold italic tracking-[-0.035em] text-[#1D4ED8]`}
+              >
+                SUITE
+                <span className="absolute -bottom-1 left-1/2 h-px w-[78%] -translate-x-1/2 bg-[#1D4ED8]/55" />
+              </span>{" "}
+              and{" "}
+              <span
+                className={`${editorialAccent.className} relative inline-flex items-center gap-2 font-semibold italic tracking-[-0.035em] text-[#1D4ED8]`}
+              >
+                SUITE
+                <span className="relative -top-1 inline-flex rounded-full bg-[#6D28D9] px-2.5 py-1 font-sans text-[0.22em] font-bold not-italic leading-none tracking-normal text-white sm:px-3">
+                  LITE
+                </span>
+                <span className="absolute -bottom-1 left-1/2 h-px w-[78%] -translate-x-1/2 bg-[#1D4ED8]/55" />
+              </span>
+              .
+            </h2>
+
+            <p
+              className={`${editorialAccent.className} mx-auto mt-5 max-w-2xl text-[1.55rem] font-medium italic leading-snug text-[#64748B] sm:text-[1.9rem]`}
+            >
+              Built to fit the way your business grows.
+            </p>
+
+            <p className="mx-auto mt-4 max-w-2xl text-base font-medium leading-7 text-[#64748B] sm:text-lg">
+              Choose the complete ERP for broader operations, or a focused ERP for simpler SME workflows.
+            </p>
+          </motion.div>
+
+          <div className="mt-14 border-y border-[#E2E8F0] lg:mt-16">
+            <div className="grid lg:grid-cols-2">
+              {businessProducts.map((product, index) => {
+                const meta = productMeta[product.key];
+                const isLite = product.key === "suite-lite";
+
+                return (
+                  <motion.div
+                    key={`intro-${product.key}`}
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{
+                      duration: 0.65,
+                      delay: index * 0.08,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className={`py-9 sm:py-11 lg:py-12 ${
+                      isLite
+                        ? "border-t border-[#E2E8F0] lg:border-l lg:border-t-0 lg:pl-12 xl:pl-14"
+                        : "lg:pr-12 xl:pr-14"
+                    }`}
+                  >
+                    <div className="grid gap-7 sm:grid-cols-[190px_1fr] sm:items-center lg:grid-cols-[180px_1fr] xl:grid-cols-[210px_1fr]">
+                      <motion.div
+                        initial={{ opacity: 0, scale: 0.96 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true, amount: 0.5 }}
+                        transition={{ duration: 0.6 }}
+                        className="flex h-[150px] items-center justify-center overflow-hidden sm:h-[165px]"
+                      >
+                        <img
+                          src={product.logo}
+                          alt={`${product.label} logo`}
+                          loading="lazy"
+                          className={`h-full w-full object-contain mix-blend-multiply ${
+                            isLite ? "scale-[1.08]" : "scale-[1.04]"
+                          }`}
+                        />
+                      </motion.div>
+
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-[#64748B]">
+                          {meta.shortLabel}
+                        </p>
+                        <h3 className="mt-2 text-[1.85rem] font-semibold leading-tight tracking-[-0.035em] sm:text-[2rem]">
+                          <ProductBrandName isLite={isLite} />
+                        </h3>
+                        <p className="mt-2 text-sm font-semibold text-[#334155] sm:text-base">
+                          {meta.introLine}
+                        </p>
+                        <p className="mt-3 max-w-md text-sm font-medium leading-6 text-[#64748B] sm:text-[15px]">
+                          {meta.introCopy}
+                        </p>
+
+                        <ul className="mt-5 grid gap-2">
+                          {meta.highlights.map((highlight) => (
+                            <li
+                              key={`${product.key}-${highlight}`}
+                              className="flex items-center gap-2.5 text-sm font-semibold text-[#334155]"
+                            >
+                              <FaCheckCircle className="shrink-0 text-[#1D4ED8]" />
+                              <span>{highlight}</span>
+                            </li>
+                          ))}
+                        </ul>
+
+                        <div className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#1D4ED8]">
+                          {isLite ? "See SUITE LITE" : "Explore SUITE first"}
+                          <FaArrowRight className={isLite ? "" : "rotate-90"} />
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {businessProducts.map((product) => {
+        const isLite = product.key === "suite-lite";
+        const meta = productMeta[product.key];
+        const bannerImage = bannerImages[product.key];
+
+        return (
+          <article
+            key={product.key}
+            className="relative border-b border-[#E2E8F0] bg-white"
+          >
+            {/* Main product story */}
+            <div className="mx-auto max-w-[1560px]">
+              <div className="grid lg:min-h-[620px] lg:grid-cols-2">
+                <motion.div
+                  initial={{ opacity: 0, x: isLite ? 32 : -32 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.22 }}
+                  transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+                  className={`flex items-center px-5 py-14 sm:px-8 sm:py-16 lg:px-14 xl:px-20 ${
+                    isLite ? "lg:order-2" : "lg:order-1"
+                  }`}
+                >
+                  <div className="w-full max-w-xl">
+                    <div className="flex items-center gap-5 border-b border-[#E2E8F0] pb-7">
+                      <div className="flex h-[110px] w-[170px] shrink-0 items-center justify-center overflow-hidden sm:h-[125px] sm:w-[195px]">
+                        <img
+                          src={product.logo}
+                          alt={`${product.label} logo`}
+                          loading="lazy"
+                          className={`h-full w-full object-contain mix-blend-multiply ${
+                            isLite ? "scale-[1.08]" : "scale-[1.04]"
+                          }`}
+                        />
+                      </div>
+
+                      <div className="min-w-0 border-l border-[#CBD5E1] pl-5 sm:pl-6">
+                        <p className="text-sm font-semibold text-[#64748B]">
+                          {meta.shortLabel}
+                        </p>
+                        <h3 className="mt-2 text-2xl font-semibold leading-tight tracking-[-0.035em] sm:text-[1.8rem]">
+                          <ProductBrandName isLite={isLite} />
+                        </h3>
+                        <p className="mt-2 text-sm font-semibold text-[#475569]">
+                          {product.audience}
+                        </p>
+                      </div>
+                    </div>
+
+                    <h3 className="mt-8 max-w-lg text-[2.35rem] font-semibold leading-[1.06] tracking-[-0.045em] text-[#0B1324] sm:text-[2.8rem] lg:text-[3rem]">
+                      {product.headline}
+                    </h3>
+
+                    <p className="mt-5 max-w-lg text-base font-medium leading-7 text-[#64748B]">
+                      {meta.introCopy}
+                    </p>
+
+                    <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-semibold text-[#475569]">
+                      <span>Permanent license</span>
+                      <span className="h-1 w-1 rounded-full bg-[#94A3B8]" />
+                      <span>Subscription</span>
+                    </div>
+
+                    <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                      <a
+                        href="#contact"
+                        className="premium-button inline-flex items-center justify-center gap-3 rounded-full bg-[#1D4ED8] px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#1E40AF]"
+                      >
+                        {product.cta}
+                        <FaArrowRight className="text-xs" />
+                      </a>
+
+                      <a
+                        href="#services"
+                        className="premium-button inline-flex items-center justify-center gap-3 rounded-full border border-[#CBD5E1] px-7 py-3.5 text-sm font-bold text-[#0F172A] transition hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
+                      >
+                        Explore modules
+                        <FaLayerGroup className="text-xs" />
+                      </a>
+                    </div>
+                  </div>
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, scale: 1.025 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true, amount: 0.22 }}
+                  transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+                  className={`relative min-h-[390px] overflow-hidden bg-[#F1F5F9] lg:min-h-full ${
+                    isLite ? "lg:order-1" : "lg:order-2"
+                  }`}
+                >
+                  <motion.img
+                    src={bannerImage}
+                    alt={`${product.label} business workflow`}
+                    className="absolute inset-0 h-full w-full object-cover"
+                    loading="lazy"
+                    initial={{ scale: 1.05 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+                  />
+                  <div className="absolute inset-0 bg-[#07111F]/25" />
+
+                  <motion.div
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.45 }}
+                    transition={{ duration: 0.65, delay: 0.12 }}
+                    className="absolute inset-x-0 bottom-0 p-6 sm:p-8 lg:p-10"
+                  >
+                    <div className="max-w-lg border-l-2 border-white/80 pl-5">
+                      <p className="text-sm font-semibold text-white/85">
+                        {product.label}
+                      </p>
+                      <h4 className="mt-2 text-3xl font-semibold leading-tight tracking-[-0.035em] text-white sm:text-4xl">
+                        {meta.imageTitle}
+                      </h4>
+                      <p className="mt-3 max-w-md text-sm font-medium leading-6 text-white/85 sm:text-base">
+                        {meta.imageCopy}
+                      </p>
+                    </div>
+                  </motion.div>
+                </motion.div>
+              </div>
+            </div>
+
+            {/* Connected modules */}
+            <div className="border-t border-[#E2E8F0] px-5 py-14 sm:px-6 sm:py-16 lg:px-8">
+              <div className="mx-auto max-w-7xl">
+                <motion.div
+                  initial={{ opacity: 0, y: 22 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.6 }}
+                  className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"
+                >
+                  <div>
+                    <p className="text-sm font-semibold text-[#1D4ED8]">
+                      Connected modules
+                    </p>
+                    <h4 className="mt-2 max-w-2xl text-2xl font-semibold tracking-[-0.03em] text-[#0B1324] sm:text-3xl">
+                      {meta.flowTitle}
+                    </h4>
+                  </div>
+                  <p className="text-sm font-medium text-[#64748B]">
+                    Built to share data across the workflow.
+                  </p>
+                </motion.div>
+
+                <div className="mt-8 border-y border-[#E2E8F0]">
+                  {product.modules.map((module, index) => (
+                    <motion.div
+                      key={`${product.key}-${module}`}
+                      initial={{ opacity: 0, y: 10 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.55 }}
+                      transition={{ duration: 0.42, delay: index * 0.045 }}
+                      className={`group flex min-h-[82px] items-center justify-between gap-6 py-5 ${
+                        index > 0 ? "border-t border-[#E2E8F0]" : ""
+                      }`}
+                    >
+                      <div className="flex min-w-0 items-center gap-4">
+                        <motion.span
+                          animate={{ opacity: [0.55, 1, 0.55] }}
+                          transition={{
+                            duration: 2.1,
+                            repeat: Infinity,
+                            delay: index * 0.12,
+                          }}
+                          className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#4F46E5]"
+                        />
+
+                        <span className="truncate text-[1.05rem] font-semibold tracking-[-0.02em] text-[#0B1324] sm:text-lg">
+                          {module}
+                        </span>
+                      </div>
+
+                      <div className="flex shrink-0 items-center gap-3 text-[#64748B] transition group-hover:text-[#1D4ED8]">
+                        <span className="hidden text-sm font-semibold sm:inline">
+                          Connected
+                        </span>
+                        <span className="hidden h-px w-12 bg-[#CBD5E1] transition group-hover:bg-[#4F46E5] sm:block lg:w-16" />
+                        <FaArrowRight className="text-sm text-[#1D4ED8] transition-transform duration-300 group-hover:translate-x-1" />
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.6 }}
+                  className="mt-10 border-y border-[#E2E8F0] py-8"
+                >
+                  <div className="grid gap-7 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
+                    <div>
+                      <p className="text-sm font-semibold text-[#1D4ED8]">
+                        Automation workflow
+                      </p>
+                      <p className="mt-2 max-w-md text-xl font-semibold tracking-[-0.02em] text-[#0B1324] sm:text-2xl">
+                        One action keeps the next steps moving.
+                      </p>
+                      <p className="mt-3 max-w-md text-sm font-medium leading-6 text-[#64748B]">
+                        {meta.flowCopy}
+                      </p>
+                    </div>
+
+                    <div className="grid gap-px overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#E2E8F0] sm:grid-cols-2 xl:grid-cols-5">
+                      {product.automationFlow.map((step, index) => (
+                        <motion.div
+                          key={`${product.key}-${step}`}
+                          initial={{ opacity: 0, y: 10 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true, amount: 0.45 }}
+                          transition={{ delay: index * 0.07, duration: 0.42 }}
+                          className="relative min-h-[118px] bg-white p-5"
+                        >
+                          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#EEF2FF] text-[#1D4ED8]">
+                            {index === product.automationFlow.length - 1 ? (
+                              <FaCheckCircle className="text-sm" />
+                            ) : (
+                              <FaArrowRight className="text-xs" />
+                            )}
+                          </div>
+                          <p className="mt-4 text-sm font-semibold leading-5 text-[#0B1324]">
+                            {step}
+                          </p>
+                        </motion.div>
+                      ))}
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+            </div>
+
+            {!isLite && (
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.45 }}
+                transition={{ duration: 0.55 }}
+                className="bg-[#F8FAFC] px-5 py-8 sm:px-6 lg:px-8"
+              >
+                <div className="mx-auto flex max-w-7xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="text-lg font-semibold text-[#0B1324] sm:text-xl">
+                    Need a simpler ERP? Meet Business Hub{" "}
+                    <span className="text-[#1D4ED8]">SUITE</span>{" "}
+                    <span className="inline-flex rounded-full bg-[#6D28D9] px-2 py-1 text-xs font-bold text-white">
+                      LITE
+                    </span>
+                  </p>
+                  <span className="inline-flex items-center gap-2 text-sm font-bold text-[#1D4ED8]">
+                    Built for SMEs
+                    <FaArrowRight />
+                  </span>
+                </div>
+              </motion.div>
+            )}
+          </article>
+        );
+      })}
+    </section>
+  );
+});
+
 
 export default function HomePage() {
   const [billing, setBilling] = useState("monthly");
@@ -863,33 +1404,19 @@ export default function HomePage() {
   }, []);
 
   return (
-    <main className="site-font min-h-screen overflow-hidden bg-[#F8FAFC] text-[#0F172A]">
+    <main className="site-font min-h-screen overflow-x-hidden bg-[#F8FAFC] text-[#0F172A]">
       <style jsx global>{`
-        @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
-
         html {
           scroll-behavior: smooth;
         }
 
         .site-font {
-          font-family: "Manrope", sans-serif;
+          font-family: inherit;
         }
+
 
         .brand-gradient {
           background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-        }
-
-        .hero-word-gradient {
-          background: linear-gradient(
-            135deg,
-            #1d4ed8 0%,
-            #2563eb 36%,
-            #4f46e5 66%,
-            #7c3aed 100%
-          );
-          -webkit-background-clip: text;
-          background-clip: text;
-          color: transparent;
         }
 
         .premium-button {
@@ -963,78 +1490,20 @@ export default function HomePage() {
             0 18px 44px rgba(15, 23, 42, 0.08);
         }
 
-        .hero-word-frame {
-          position: relative;
-          display: inline-flex;
-          width: min(82vw, 700px);
-          height: clamp(3.2rem, 5.4vw, 5.7rem);
-          vertical-align: middle;
-          align-items: center;
-          justify-content: center;
-        }
-
-        .hero-animated-word {
-          position: absolute;
-          inset: 0;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-size: clamp(2.75rem, 5.45vw, 5.6rem);
-          line-height: 0.94;
-          letter-spacing: -0.075em;
-          white-space: nowrap;
-          will-change: transform, opacity, filter;
-          backface-visibility: hidden;
-          transform: translateZ(0);
-          filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.75))
-            drop-shadow(0 14px 30px rgba(37, 99, 235, 0.26));
-        }
-
-        .hero-title-readable {
-          text-shadow:
-            0 2px 0 rgba(255, 255, 255, 0.84),
-            0 18px 36px rgba(255, 255, 255, 0.62),
-            0 14px 36px rgba(15, 23, 42, 0.1);
-        }
-
-        .hero-copy-readable {
-          text-shadow:
-            0 1px 0 rgba(255, 255, 255, 0.86),
-            0 12px 30px rgba(255, 255, 255, 0.76);
-        }
-
-        .hero-marquee {
-          mask-image: linear-gradient(
-            to right,
-            transparent,
-            black 12%,
-            black 88%,
-            transparent
-          );
-          -webkit-mask-image: linear-gradient(
-            to right,
-            transparent,
-            black 12%,
-            black 88%,
-            transparent
-          );
-        }
-
-        .hero-marquee-track {
-          display: flex;
-          width: max-content;
-          gap: 52px;
-          animation: heroMarquee 24s linear infinite;
-          will-change: transform;
-        }
-
-        @keyframes heroMarquee {
+        @keyframes businessHubHeroMarquee {
           from {
             transform: translate3d(0, 0, 0);
           }
           to {
             transform: translate3d(-50%, 0, 0);
           }
+        }
+
+        .hero-marquee-track {
+          animation: businessHubHeroMarquee 28s linear infinite;
+          will-change: transform;
+          backface-visibility: hidden;
+          transform: translate3d(0, 0, 0);
         }
 
         .hide-scrollbar {
@@ -1108,12 +1577,12 @@ export default function HomePage() {
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .hero-marquee-track {
-            animation: none;
-          }
-
           .problem-carousel-scroll {
             scroll-behavior: auto;
+          }
+
+          .hero-marquee-track {
+            animation-duration: 70s;
           }
         }
 
@@ -1124,23 +1593,6 @@ export default function HomePage() {
         }
 
         @media (max-width: 639px) {
-          .hero-word-frame {
-            width: min(92vw, 440px);
-            height: 3.45rem;
-          }
-
-          .hero-animated-word {
-            font-size: clamp(2.2rem, 11vw, 3.15rem);
-            white-space: normal;
-            text-align: center;
-            letter-spacing: -0.065em;
-          }
-
-          .hero-marquee-track {
-            gap: 32px;
-            animation-duration: 18s;
-          }
-
           .problem-carousel-card {
             flex-basis: 100%;
           }
@@ -1162,7 +1614,7 @@ export default function HomePage() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="mx-auto mb-8 inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#475569] shadow-[0_10px_24px_rgba(15,23,42,0.04)]">
+            <div className="mx-auto mb-8 inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold uppercase text-[#475569] shadow-[0_10px_24px_rgba(15,23,42,0.04)]">
               <FaStar className="text-[#1D4ED8]" />
               What We Do
             </div>
@@ -1191,7 +1643,7 @@ export default function HomePage() {
                       <Icon />
                     </div>
 
-                    <h3 className="text-xl font-extrabold tracking-[-0.045em] text-[#0F172A]">
+                    <h3 className="text-xl font-bold tracking-[-0.045em] text-[#0F172A]">
                       {item.title}
                     </h3>
 
@@ -1208,6 +1660,8 @@ export default function HomePage() {
 
       <ProblemCarousel />
 
+      <ProductExperienceSection />
+
       {/* Services */}
       <section
         id="services"
@@ -1222,21 +1676,20 @@ export default function HomePage() {
             transition={{ duration: 0.6 }}
             className="mx-auto mb-12 max-w-3xl text-center sm:mb-16"
           >
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.28em] text-[#1D4ED8] sm:text-sm">
+            <p className="mb-3 text-xs font-bold uppercase text-[#1D4ED8] sm:text-sm">
               Services
             </p>
 
             <h2 className="text-3xl font-medium tracking-[-0.065em] text-[#0F172A] md:text-6xl">
-              Digital systems for modern business
+              Technology services built around your business
             </h2>
 
             <p className="mx-auto mt-5 max-w-2xl text-sm font-medium leading-7 text-[#64748B] sm:text-base">
-              ERP, CRM, POS, payroll, accounting and website design in one clean
-              service ecosystem.
+              From ERP and custom software to web, mobile, IT consulting, maintenance and AI — one technology partner for the systems behind your growth.
             </p>
           </motion.div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {services.map((service, index) => {
               const Icon = service.icon;
               const moduleHref = getBusinessModuleHref(service.title);
@@ -1249,7 +1702,9 @@ export default function HomePage() {
                   whileInView="visible"
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.06, duration: 0.46 }}
-                  className="soft-card group relative block overflow-hidden rounded-[1.6rem] border border-white bg-white p-6 text-left transition duration-300 hover:-translate-y-1"
+                  className={`soft-card group relative block overflow-hidden rounded-[1.6rem] border border-white bg-white p-6 text-left transition duration-300 hover:-translate-y-1 ${
+                    index === services.length - 1 ? "sm:col-span-2 xl:col-span-2" : ""
+                  }`}
                 >
                   {moduleHref && (
                     <Link
@@ -1259,14 +1714,24 @@ export default function HomePage() {
                     />
                   )}
 
-                  <div
-                    className="mb-6 flex h-14 w-14 items-center justify-center rounded-full text-2xl text-white shadow-[0_12px_28px_rgba(15,23,42,0.12)] transition group-hover:scale-105"
-                    style={{ backgroundColor: service.accent }}
-                  >
-                    <Icon />
+                  <div className="mb-6 flex items-center justify-between gap-5">
+                    <div
+                      className="flex h-14 w-14 items-center justify-center rounded-full text-2xl text-white shadow-[0_12px_28px_rgba(15,23,42,0.12)] transition duration-300 group-hover:scale-105"
+                      style={{ backgroundColor: service.accent }}
+                    >
+                      <Icon />
+                    </div>
+
+                    <motion.span
+                      initial={{ scaleX: 0, opacity: 0 }}
+                      whileInView={{ scaleX: 1, opacity: 1 }}
+                      viewport={{ once: true, amount: 0.8 }}
+                      transition={{ duration: 0.6, delay: 0.12 + index * 0.035 }}
+                      className="h-px flex-1 origin-left bg-gradient-to-r from-[#1D4ED8]/45 to-transparent"
+                    />
                   </div>
 
-                  <h3 className="text-2xl font-extrabold tracking-[-0.045em] text-[#0F172A]">
+                  <h3 className="text-2xl font-bold tracking-[-0.045em] text-[#0F172A]">
                     {service.title}
                   </h3>
 
@@ -1275,8 +1740,8 @@ export default function HomePage() {
                   </p>
 
                   <div className="mt-6 flex items-center justify-between border-t border-[#E2E8F0] pt-5">
-                    <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#64748B]">
-                      Business Hub
+                    <span className="text-xs font-bold uppercase text-[#64748B]">
+                      Business Hub BD
                     </span>
 
                     <span className="premium-button flex h-10 w-10 items-center justify-center rounded-full border border-[#CBD5E1] bg-white text-[#0F172A] transition group-hover:border-[#1D4ED8] group-hover:text-[#1D4ED8]">
@@ -1304,7 +1769,7 @@ export default function HomePage() {
             transition={{ duration: 0.6 }}
             className="mx-auto max-w-3xl text-center"
           >
-            <div className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-[#DEDEDC] bg-[#F6F6F4] px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-zinc-600 shadow-[0_10px_24px_rgba(0,0,0,0.05)]">
+            <div className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-[#DEDEDC] bg-[#F6F6F4] px-4 py-2 text-xs font-bold uppercase text-zinc-600 shadow-[0_10px_24px_rgba(0,0,0,0.05)]">
               <FaTag className="text-[#111918]" />
               Pricing
             </div>
@@ -1372,7 +1837,7 @@ export default function HomePage() {
                           </p>
 
                           {plan.popular && (
-                            <span className="inline-flex items-center gap-2 rounded-full bg-[#7CBCC2] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[0_14px_24px_rgba(76,151,157,0.35)]">
+                            <span className="inline-flex items-center gap-2 rounded-full bg-[#7CBCC2] px-3.5 py-1.5 text-xs font-bold text-white shadow-[0_14px_24px_rgba(76,151,157,0.35)]">
                               <FaRocket className="text-[11px]" />
                               Popular
                             </span>
@@ -1398,7 +1863,7 @@ export default function HomePage() {
 
                   <a
                     href="#contact"
-                    className={`premium-button mt-6 inline-flex items-center justify-center gap-3 rounded-full px-6 py-3 text-sm font-extrabold transition ${
+                    className={`premium-button mt-6 inline-flex items-center justify-center gap-3 rounded-full px-6 py-3 text-sm font-bold transition ${
                       plan.popular
                         ? "bg-[#1D4ED8] text-white shadow-[0_14px_28px_rgba(37,99,235,0.2)] hover:-translate-y-0.5 hover:bg-[#1E40AF]"
                         : "border border-[#BFDBFE] bg-white text-[#1D4ED8] shadow-[0_12px_24px_rgba(37,99,235,0.08)] hover:border-[#1D4ED8] hover:bg-[#1D4ED8] hover:text-white"
@@ -1443,7 +1908,7 @@ export default function HomePage() {
             transition={{ duration: 0.6 }}
             className="mb-12 max-w-3xl sm:mb-16"
           >
-            <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#475569]">
+            <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold uppercase text-[#475569]">
               <FaStar className="text-[#1D4ED8]" />
               About Us
             </p>
@@ -1473,7 +1938,7 @@ export default function HomePage() {
                 </div>
 
                 <div>
-                  <p className="text-3xl font-extrabold tracking-[-0.05em] text-[#0F172A]">
+                  <p className="text-3xl font-bold tracking-[-0.05em] text-[#0F172A]">
                     20k+
                   </p>
 
@@ -1516,11 +1981,11 @@ export default function HomePage() {
                       </div>
 
                       <div>
-                        <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#64748B]">
-                          {item.number}
-                        </span>
+                        <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1D4ED8]">
+                          {item.label}
+                        </p>
 
-                        <h3 className="mt-1 text-xl font-extrabold tracking-[-0.045em] text-[#0F172A]">
+                        <h3 className="mt-1.5 text-xl font-bold tracking-[-0.045em] text-[#0F172A]">
                           {item.title}
                         </h3>
                       </div>
@@ -1560,12 +2025,12 @@ export default function HomePage() {
                 className="soft-card rounded-[1.8rem] border border-white bg-white p-6"
               >
                 <div className="flex items-center gap-4">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#0F172A] text-xl font-extrabold text-white">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#0F172A] text-xl font-bold text-white">
                     <CountUpNumber value={100} />
                   </div>
 
                   <div>
-                    <p className="text-xl font-extrabold text-[#0F172A]">
+                    <p className="text-xl font-bold text-[#0F172A]">
                       Client Satisfaction Rate
                     </p>
 
@@ -1598,7 +2063,7 @@ export default function HomePage() {
             transition={{ duration: 0.6 }}
             className="mx-auto mb-10 max-w-3xl text-center"
           >
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#475569] shadow-[0_10px_24px_rgba(15,23,42,0.04)]">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold uppercase text-[#475569] shadow-[0_10px_24px_rgba(15,23,42,0.04)]">
               <FaHandshake className="text-[#1D4ED8]" />
               Our Clients
             </div>
@@ -1653,7 +2118,7 @@ export default function HomePage() {
               transition={{ duration: 0.6 }}
               className="max-w-xl"
             >
-              <div className="mb-6 inline-flex items-center rounded-full border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#475569] shadow-[0_10px_24px_rgba(15,23,42,0.04)]">
+              <div className="mb-6 inline-flex items-center rounded-full border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-bold uppercase text-[#475569] shadow-[0_10px_24px_rgba(15,23,42,0.04)]">
                 Client Success
               </div>
 
@@ -1668,7 +2133,7 @@ export default function HomePage() {
 
               <a
                 href="#contact"
-                className="premium-button mt-7 inline-flex items-center justify-center gap-3 rounded-full border border-[#CBD5E1] bg-white px-6 py-3 text-sm font-extrabold text-[#0F172A] shadow-[0_12px_24px_rgba(15,23,42,0.05)] transition hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
+                className="premium-button mt-7 inline-flex items-center justify-center gap-3 rounded-full border border-[#CBD5E1] bg-white px-6 py-3 text-sm font-bold text-[#0F172A] shadow-[0_12px_24px_rgba(15,23,42,0.05)] transition hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
               >
                 Learn More
                 <FaArrowRight className="text-xs" />
@@ -1691,7 +2156,7 @@ export default function HomePage() {
                         <FaChartLine />
                       </div>
 
-                      <div className="rounded-full bg-white px-4 py-2 text-sm font-extrabold text-[#64748B] shadow-[0_8px_18px_rgba(15,23,42,0.05)]">
+                      <div className="rounded-full bg-white px-4 py-2 text-sm font-bold text-[#64748B] shadow-[0_8px_18px_rgba(15,23,42,0.05)]">
                         <span className="inline-flex items-center gap-2">
                           <FaCloud className="text-[#1D4ED8]" />
                           Cloud
@@ -1736,7 +2201,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="pb-8 text-center">
-                  <p className="text-xl font-extrabold text-[#0F172A]">
+                  <p className="text-xl font-bold text-[#0F172A]">
                     <CountUpNumber value={100} />
                   </p>
 
@@ -1778,7 +2243,7 @@ export default function HomePage() {
                 </p>
 
                 <div className="mt-6 border-t border-[#E2E8F0] pt-5">
-                  <h4 className="font-extrabold tracking-[-0.03em] text-[#0F172A]">
+                  <h4 className="font-bold tracking-[-0.03em] text-[#0F172A]">
                     {review.name}
                   </h4>
 
@@ -1806,8 +2271,8 @@ export default function HomePage() {
             transition={{ duration: 0.6 }}
             className="soft-card overflow-hidden rounded-[2rem] border border-white bg-white p-6 text-center sm:p-10 md:p-12"
           >
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
-              Contact Business Hub
+            <p className="mb-4 text-xs font-bold uppercase text-[#1D4ED8]">
+              Contact Business Hub BD
             </p>
 
             <h2 className="mx-auto max-w-3xl text-3xl font-medium tracking-[-0.065em] text-[#0F172A] sm:text-4xl md:text-6xl">
@@ -1815,11 +2280,11 @@ export default function HomePage() {
             </h2>
 
             <p className="mx-auto mt-5 max-w-2xl text-base font-medium leading-8 text-[#64748B] sm:mt-6 sm:text-lg">
-              Let Business Hub create the right digital solution for your
+              Let Business Hub BD create the right digital solution for your
               company.
             </p>
 
-            <div className="mt-8 flex flex-col items-cenBusinesster justify-center gap-3 sm:mt-9 sm:flex-row sm:gap-4">
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:mt-9 sm:flex-row sm:gap-4">
               <a
                 href="mailto:info@businesshubbd.com"
                 className="premium-button brand-gradient inline-flex w-full items-center justify-center gap-3 rounded-full px-6 py-3 text-sm font-bold text-white shadow-[0_14px_28px_rgba(37,99,235,0.18)] transition hover:-translate-y-0.5 sm:w-auto sm:px-7 sm:py-3.5 sm:text-base"

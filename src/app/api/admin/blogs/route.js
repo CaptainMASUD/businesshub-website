@@ -13,7 +13,7 @@ function serializeBlog(blog) {
     type: blog.type || "Blog Post",
     imageUrl: blog.imageUrl || "",
     imagePublicId: blog.imagePublicId || "",
-    authorName: blog.authorName || "Business Hub",
+    authorName: blog.authorName || "Business Hub BD",
     status: blog.status || "published",
     createdAt: blog.createdAt,
     updatedAt: blog.updatedAt,
@@ -64,7 +64,7 @@ export async function POST(req) {
     const content = String(formData.get("content") || "").trim();
     const category = String(formData.get("category") || "Blog Posts");
     const type = String(formData.get("type") || "Blog Post").trim();
-    const authorName = String(formData.get("authorName") || "Business Hub").trim();
+    const authorName = String(formData.get("authorName") || "Business Hub BD").trim();
     const status = String(formData.get("status") || "published");
     const image = formData.get("image");
 

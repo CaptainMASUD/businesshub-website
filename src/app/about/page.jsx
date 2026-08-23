@@ -45,8 +45,8 @@ const journeyCards = [
   },
   {
     number: "03",
-    title: "Business Hub Vision",
-    desc: "Business Hub was created to connect business knowledge, technical skill, and long-term partnership.",
+    title: "Business Hub BD Vision",
+    desc: "Business Hub BD was created to connect business knowledge, technical skill, and long-term partnership.",
     icon: FaBuilding,
   },
   {
@@ -281,7 +281,7 @@ export default function AboutPage() {
         >
           <img
             src={heroBannerUrl}
-            alt="Business Hub about banner"
+            alt="Business Hub BD about banner"
             loading="eager"
             fetchPriority="high"
             decoding="async"
@@ -310,7 +310,7 @@ export default function AboutPage() {
             <div className="relative h-[360px] overflow-hidden sm:h-[470px]">
               <img
                 src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1400"
-                alt="Business Hub software planning"
+                alt="Business Hub BD software planning"
                 loading="lazy"
                 decoding="async"
                 className="h-full w-full object-cover transition duration-700 hover:scale-105"
@@ -320,7 +320,7 @@ export default function AboutPage() {
               <div className="absolute bottom-5 left-5 right-5 rounded-[1.4rem] border border-white/16 bg-white/14 p-5 text-white backdrop-blur-md">
                 <FaQuoteLeft className="mb-4 text-2xl text-[#93C5FD]" />
                 <p className="text-lg font-extrabold leading-7 tracking-[-0.04em] sm:text-2xl sm:leading-8">
-                  Experience became the foundation. Business Hub became the
+                  Experience became the foundation. Business Hub BD became the
                   vision.
                 </p>
               </div>
@@ -346,7 +346,7 @@ export default function AboutPage() {
 
             <div className="mt-6 space-y-5 text-sm font-medium leading-8 text-[#64748B] sm:text-base">
               <p>
-                Mahmudur Rahman, CEO and Founder of Business Hub, has spent 15
+                Mahmudur Rahman, CEO and Founder of Business Hub BD, has spent 15
                 years in the software industry. Through this journey, he worked
                 closely with real business problems, team challenges, client
                 expectations, digital transformation needs, and the pressure of
@@ -354,7 +354,7 @@ export default function AboutPage() {
               </p>
 
               <p>
-                Business Hub was created from that experience. It became a place
+                Business Hub BD was created from that experience. It became a place
                 where business understanding, technical knowledge, teamwork, and
                 long-term relationships come together under one company vision.
               </p>
@@ -402,7 +402,7 @@ export default function AboutPage() {
                 <div className="relative h-[360px] overflow-hidden rounded-[1.35rem] sm:h-[460px] lg:h-[520px]">
                   <img
                     src={ceoImageUrl}
-                    alt="Mahmudur Rahman, CEO and Founder of Business Hub"
+                    alt="Mahmudur Rahman, CEO and Founder of Business Hub BD"
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover object-top"
@@ -436,7 +436,7 @@ export default function AboutPage() {
                 </p>
 
                 <p className="mt-7 text-xl font-semibold leading-9 tracking-[-0.03em] text-white/88 sm:text-2xl sm:leading-10">
-                  “Business Hub was built from experience — not theory. We know
+                  “Business Hub BD was built from experience — not theory. We know
                   the pressure of business operations, client expectations, team
                   coordination, and software delivery. That is why we build
                   solutions that are practical, clean, secure, and ready for
@@ -484,7 +484,7 @@ export default function AboutPage() {
             </h2>
 
             <p className="mx-auto mt-5 max-w-2xl text-sm font-medium leading-7 text-[#64748B] sm:text-base">
-              Business Hub is not only about software development. It is about
+              Business Hub BD is not only about software development. It is about
               understanding business pain points and building the right digital
               solution around them.
             </p>
@@ -550,7 +550,7 @@ export default function AboutPage() {
               </div>
 
               <h2 className="text-3xl font-medium tracking-[-0.065em] text-[#0F172A] md:text-5xl">
-                The values behind every Business Hub solution
+                The values behind every Business Hub BD solution
               </h2>
             </div>
 
@@ -615,7 +615,7 @@ export default function AboutPage() {
             </div>
 
             <p className="max-w-2xl text-sm font-medium leading-7 text-[#64748B] sm:text-base lg:ml-auto">
-              Business Hub is built around one simple flow: understand real
+              Business Hub BD is built around one simple flow: understand real
               business problems, create useful digital systems, and support
               companies as they grow.
             </p>
@@ -697,7 +697,7 @@ export default function AboutPage() {
 
             <div className="relative">
               <p className="mb-4 text-xs font-bold uppercase tracking-[0.28em] text-[#1D4ED8]">
-                Work With Business Hub
+                Work With Business Hub BD
               </p>
 
               <h2 className="mx-auto max-w-3xl text-3xl font-medium tracking-[-0.065em] text-[#0F172A] sm:text-4xl md:text-6xl">
@@ -705,7 +705,7 @@ export default function AboutPage() {
               </h2>
 
               <p className="mx-auto mt-5 max-w-2xl text-base font-medium leading-8 text-[#64748B] sm:mt-6 sm:text-lg">
-                Let Business Hub create the right ERP, CRM, POS, payroll,
+                Let Business Hub BD create the right ERP, CRM, POS, payroll,
                 accounting, website, or custom software solution for your
                 company.
               </p>

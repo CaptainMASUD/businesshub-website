@@ -263,7 +263,7 @@ export default function BlogPage() {
 
             <p className="mt-5 max-w-xl text-base font-medium leading-7 text-zinc-600">
               Software insights, product updates, and growth ideas from
-              Business Hub.
+              Business Hub BD.
             </p>
           </motion.div>
 

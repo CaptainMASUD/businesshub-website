@@ -225,7 +225,7 @@ export default function ServicesPage() {
           <div className="overflow-hidden rounded-[1.55rem] border border-white/80 bg-white">
             <img
               src={heroImageUrl}
-              alt="Business Hub Services"
+              alt="Business Hub BD Services"
               className="h-auto w-full object-cover"
               loading="eager"
             />
@@ -246,7 +246,7 @@ export default function ServicesPage() {
           >
             <div className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-[#DDD6FE] bg-white px-4 py-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#4F46E5] shadow-[0_10px_28px_rgba(79,70,229,0.08)]">
               <FaCloud className="text-[#6D28D9]" />
-              Business Hub
+              Business Hub BD
             </div>
 
             <h2 className="text-4xl font-medium leading-tight tracking-[-0.07em] text-[#111827] sm:text-5xl lg:text-6xl">

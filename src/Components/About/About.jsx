@@ -337,7 +337,7 @@ export default function AboutPage() {
         <div className="absolute inset-0">
           <img
             src={HERO_BANNER_IMAGE}
-            alt="Business Hub AI banner"
+            alt="Business Hub BD AI banner"
             className="h-full w-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-black/20" />
@@ -357,7 +357,7 @@ export default function AboutPage() {
               className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-white backdrop-blur-md"
             >
             
-              <span className="text-xs font-semibold uppercase tracking-[0.2em]">About Business Hub</span>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em]">About Business Hub BD</span>
             </motion.div>
 
             <motion.h1

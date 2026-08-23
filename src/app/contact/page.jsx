@@ -505,7 +505,7 @@ export default function ContactPage() {
                   </p>
 
                   <h3 className="mt-4 text-4xl font-medium leading-tight tracking-[-0.075em] text-[#111827]">
-                    Reach Business Hub directly.
+                    Reach Business Hub BD directly.
                   </h3>
 
                 

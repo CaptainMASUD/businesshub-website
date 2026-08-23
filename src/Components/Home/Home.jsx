@@ -635,7 +635,7 @@ export default function HomePage() {
         <div className="absolute inset-0">
           <img
             src={bannerImage}
-            alt="Business Hub Banner"
+            alt="Business Hub BD Banner"
             className="h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-black/10" />
@@ -654,7 +654,7 @@ export default function HomePage() {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-md"
             >
               <span className="text-xs font-semibold tracking-[0.18em] uppercase text-white">
-                Business Hub Solutions
+                Business Hub BD Solutions
               </span>
             </motion.div>
 

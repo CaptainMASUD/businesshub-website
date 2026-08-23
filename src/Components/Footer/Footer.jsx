@@ -35,7 +35,7 @@ const socials = [
   },
   {
     icon: FaLinkedinIn,
-    href: "https://www.linkedin.com/company/109671639/admin/dashboard/",
+    href: "https://www.linkedin.com/company/109671639/",
     label: "LinkedIn",
   },
   {
@@ -118,14 +118,14 @@ export default function Footer() {
                 <div className="flex h-[58px] w-[58px] shrink-0 items-center justify-center overflow-hidden rounded-full border border-violet-300/20 bg-white shadow-[0_18px_38px_rgba(0,0,0,0.30)] transition duration-300 group-hover:scale-[1.03] sm:h-[64px] sm:w-[64px]">
                   <img
                     src="/assets/logo/logo.png"
-                    alt="Business Hub Logo"
+                    alt="Business Hub BD Logo"
                     className="h-[46px] w-[46px] rounded-full object-contain sm:h-[52px] sm:w-[52px]"
                   />
                 </div>
 
                 <div className="min-w-0">
                   <h3 className="text-xl font-extrabold leading-none tracking-[-0.05em] text-white">
-                    Business Hub
+                    Business Hub BD
                   </h3>
                   <p className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#C4B5FD]">
                     IT Solutions
@@ -267,7 +267,7 @@ export default function Footer() {
       {/* Bottom Bar */}
       <div className="border-t border-violet-200/10 bg-[#070311] px-5 py-5 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 text-center text-xs font-medium text-violet-100/42 sm:flex-row sm:items-center sm:justify-between sm:text-left sm:text-sm">
-          <p>© 2026 Business Hub. All rights reserved.</p>
+          <p>{"\u00a9"} 2026 Business Hub BD. All rights reserved.</p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 sm:justify-end sm:gap-5">
             <Link
@@ -281,13 +281,13 @@ export default function Footer() {
               Terms
             </Link>
 
-            <a
-              href="#"
+            <Link
+              href="#site-top"
               className="flex h-10 w-10 items-center justify-center rounded-full border border-violet-200/12 bg-white/[0.06] text-violet-100/70 transition hover:-translate-y-0.5 hover:border-[#C084FC]/70 hover:bg-[#7C3AED] hover:text-white hover:shadow-[0_14px_30px_rgba(168,85,247,0.28)]"
               aria-label="Back to top"
             >
               <FaArrowUp />
-            </a>
+            </Link>
           </div>
         </div>
       </div>

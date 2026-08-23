@@ -45,7 +45,7 @@ const blogSchema = new Schema(
     authorName: {
       type: String,
       trim: true,
-      default: "Business Hub",
+      default: "Business Hub BD",
     },
     status: {
       type: String,

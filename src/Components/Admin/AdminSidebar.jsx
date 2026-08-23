@@ -85,7 +85,7 @@ export default function AdminSidebar({
             <FaLayerGroup />
           </span>
           <div className={`min-w-0 ${isCollapsed ? "lg:hidden" : ""}`}>
-            <h1 className="text-lg font-extrabold">Business Hub</h1>
+            <h1 className="text-lg font-extrabold">Business Hub BD</h1>
             <p className="text-xs font-semibold text-white/45">Admin Panel</p>
           </div>
         </div>

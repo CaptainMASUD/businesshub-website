@@ -32,7 +32,7 @@ const termsSections = [
     title: "1. Acceptance of Terms",
     icon: FaClipboardCheck,
     points: [
-      "By accessing our website, contacting Business Hub, creating an account, using our software, or purchasing our services, you agree to these Terms and Conditions.",
+      "By accessing our website, contacting Business Hub BD, creating an account, using our software, or purchasing our services, you agree to these Terms and Conditions.",
       "If you do not agree with these Terms, you should not use our website, software, dashboard, support, or services.",
       "Some services may include a separate proposal, quotation, service agreement, software license, or project contract. If there is a conflict, the signed agreement will control that specific project.",
     ],
@@ -41,7 +41,7 @@ const termsSections = [
     title: "2. Services We Provide",
     icon: FaLaptopCode,
     points: [
-      "Business Hub provides IT solutions including ERP, CRM, POS, payroll, accounting systems, websites, dashboards, automation, software development, maintenance, and support.",
+      "Business Hub BD provides IT solutions including ERP, CRM, POS, payroll, accounting systems, websites, dashboards, automation, software development, maintenance, and support.",
       "Service scope, features, delivery timeline, pricing, and responsibilities will be defined in the quotation, proposal, invoice, or written project agreement.",
       "We may improve, modify, remove, or update features to keep our services secure, stable, and aligned with business needs.",
     ],
@@ -51,9 +51,9 @@ const termsSections = [
     icon: FaUserCheck,
     points: [
       "Users are responsible for keeping account credentials, passwords, and access information secure.",
-      "You must provide accurate account and contact information when registering, requesting services, or communicating with Business Hub.",
+      "You must provide accurate account and contact information when registering, requesting services, or communicating with Business Hub BD.",
       "You must not share login access with unauthorized persons or use another user's account without permission.",
-      "Business Hub may suspend or restrict access if we detect misuse, security risk, unpaid invoices, false information, or violation of these Terms.",
+      "Business Hub BD may suspend or restrict access if we detect misuse, security risk, unpaid invoices, false information, or violation of these Terms.",
     ],
   },
   {
@@ -63,7 +63,7 @@ const termsSections = [
       "Clients must provide accurate requirements, business rules, data, content, branding materials, feedback, and approvals on time.",
       "Clients are responsible for reviewing project outputs, testing delivered features, and reporting issues within the agreed review period.",
       "Delays in client feedback, content, payment, approvals, or third-party access may affect the project timeline.",
-      "Clients must ensure that any materials, images, documents, logos, or data provided to Business Hub are legally allowed to be used.",
+      "Clients must ensure that any materials, images, documents, logos, or data provided to Business Hub BD are legally allowed to be used.",
     ],
   },
   {
@@ -92,19 +92,19 @@ const termsSections = [
     icon: FaCode,
     points: [
       "Software access may be provided as a license, subscription, hosted system, custom deployment, or project delivery based on the agreement.",
-      "Clients may not copy, resell, reverse engineer, redistribute, modify, or commercially exploit Business Hub software unless written permission is given.",
+      "Clients may not copy, resell, reverse engineer, redistribute, modify, or commercially exploit Business Hub BD software unless written permission is given.",
       "For custom projects, ownership and usage rights will follow the written proposal or agreement.",
-      "Business Hub may use reusable components, internal frameworks, libraries, templates, and development methods across different projects.",
+      "Business Hub BD may use reusable components, internal frameworks, libraries, templates, and development methods across different projects.",
     ],
   },
   {
     title: "8. Intellectual Property",
     icon: FaFileContract,
     points: [
-      "Business Hub retains ownership of its brand, logo, internal tools, source libraries, frameworks, design systems, documentation, and reusable code unless transferred in writing.",
+      "Business Hub BD retains ownership of its brand, logo, internal tools, source libraries, frameworks, design systems, documentation, and reusable code unless transferred in writing.",
       "Client-provided content, business data, logos, trademarks, and materials remain the property of the client.",
       "Final ownership of custom deliverables, source code, designs, or project assets depends on the signed agreement and payment completion.",
-      "Business Hub may display completed projects in portfolio, case studies, or marketing materials unless confidentiality terms restrict this.",
+      "Business Hub BD may display completed projects in portfolio, case studies, or marketing materials unless confidentiality terms restrict this.",
     ],
   },
   {
@@ -122,8 +122,8 @@ const termsSections = [
     icon: FaShieldAlt,
     points: [
       "Some services may depend on third-party providers such as hosting companies, domain registrars, payment gateways, SMS gateways, email services, APIs, analytics, maps, or cloud platforms.",
-      "Business Hub is not responsible for downtime, pricing changes, policy changes, restrictions, data loss, or service issues caused by third-party providers.",
-      "Clients are responsible for third-party fees unless the agreement states that Business Hub will manage them.",
+      "Business Hub BD is not responsible for downtime, pricing changes, policy changes, restrictions, data loss, or service issues caused by third-party providers.",
+      "Clients are responsible for third-party fees unless the agreement states that Business Hub BD will manage them.",
     ],
   },
   {
@@ -139,7 +139,7 @@ const termsSections = [
     title: "12. Limitation of Liability",
     icon: FaBalanceScale,
     points: [
-      "Business Hub will not be liable for indirect, incidental, special, consequential, or business loss such as lost profit, lost revenue, lost data, or operational interruption.",
+      "Business Hub BD will not be liable for indirect, incidental, special, consequential, or business loss such as lost profit, lost revenue, lost data, or operational interruption.",
       "Our liability for any claim related to a service is limited to the amount paid by the client for that specific service, unless applicable law requires otherwise.",
       "Clients are responsible for maintaining their own business backups, compliance obligations, internal approvals, and operational decisions.",
     ],
@@ -307,7 +307,7 @@ export default function TermsAndConditionsPage() {
             </div>
 
             <h1 className="text-4xl font-medium leading-[1.03] tracking-[-0.075em] text-[#07111F] sm:text-5xl lg:text-7xl">
-              Terms and Conditions for Business Hub
+              Terms and Conditions for Business Hub BD
             </h1>
 
             <p className="mx-auto mt-6 max-w-2xl text-base font-medium leading-8 text-[#64748B] sm:text-lg">
@@ -357,7 +357,7 @@ export default function TermsAndConditionsPage() {
                   Simple Rules
                 </p>
                 <h2 className="text-2xl font-extrabold tracking-[-0.055em] text-[#0F172A] sm:text-3xl">
-                  Use Business Hub services responsibly
+                  Use Business Hub BD services responsibly
                 </h2>
               </div>
 
@@ -433,7 +433,7 @@ export default function TermsAndConditionsPage() {
               className="soft-card rounded-[1.8rem] border border-white bg-white p-6 sm:p-8"
             >
               <p className="text-sm font-medium leading-7 text-[#64748B]">
-                Business Hub is an IT solutions company that builds digital
+                Business Hub BD is an IT solutions company that builds digital
                 products and business systems for modern companies. These Terms
                 apply to visitors, clients, registered users, subscribers, and
                 anyone using our website, software, dashboards, communication
@@ -510,7 +510,7 @@ export default function TermsAndConditionsPage() {
 
               <div className="grid gap-3">
                 {[
-                  "Business Hub may suspend or terminate website access, software access, support, or services if a user violates these Terms.",
+                  "Business Hub BD may suspend or terminate website access, software access, support, or services if a user violates these Terms.",
                   "Services may also be paused for unpaid invoices, harmful activity, unauthorized use, security threats, or misuse of company resources.",
                   "Clients may request cancellation based on the agreed contract, subscription, or service policy.",
                   "Termination does not remove the client's responsibility to pay due invoices, third-party costs, completed work, or agreed charges.",
@@ -547,7 +547,7 @@ export default function TermsAndConditionsPage() {
               </div>
 
               <p className="text-sm font-medium leading-7 text-[#64748B]">
-                Business Hub may update these Terms from time to time to reflect
+                Business Hub BD may update these Terms from time to time to reflect
                 service changes, legal requirements, business updates, or
                 security improvements. The updated version will be posted on
                 this page with a revised “Last updated” date. Continued use of
@@ -567,7 +567,7 @@ export default function TermsAndConditionsPage() {
             >
               <div className="brand-gradient p-6 text-white sm:p-8">
                 <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.24em] text-white/78">
-                  Contact Business Hub
+                  Contact Business Hub BD
                 </p>
 
                 <h2 className="text-3xl font-medium tracking-[-0.065em] sm:text-4xl">
@@ -576,7 +576,7 @@ export default function TermsAndConditionsPage() {
 
                 <p className="mt-4 max-w-2xl text-sm font-medium leading-7 text-white/82">
                   For service agreements, invoices, support, legal notices, or
-                  terms-related questions, contact Business Hub using the details
+                  terms-related questions, contact Business Hub BD using the details
                   below.
                 </p>
               </div>

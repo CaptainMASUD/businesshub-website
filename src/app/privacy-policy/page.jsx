@@ -38,7 +38,7 @@ const policySections = [
     title: "2. How We Use Your Information",
     icon: FaUserCheck,
     points: [
-      "To provide, operate, maintain, and improve Business Hub services, websites, dashboards, software systems, and support.",
+      "To provide, operate, maintain, and improve Business Hub BD services, websites, dashboards, software systems, and support.",
       "To create accounts, manage access, verify users, respond to inquiries, and communicate project updates.",
       "To understand your business requirements and deliver ERP, CRM, POS, payroll, accounting, website, or custom software solutions.",
       "To send important service notices, security updates, billing information, and administrative messages.",
@@ -62,7 +62,7 @@ const policySections = [
       "We do not sell your personal information.",
       "We may share information with trusted service providers who help us operate hosting, analytics, communication, payment, or support services.",
       "We may disclose information when required by law, legal process, government request, or to protect our rights, users, and services.",
-      "If Business Hub is involved in a merger, acquisition, restructuring, or asset transfer, relevant data may be transferred with appropriate safeguards.",
+      "If Business Hub BD is involved in a merger, acquisition, restructuring, or asset transfer, relevant data may be transferred with appropriate safeguards.",
     ],
   },
   {
@@ -245,11 +245,11 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <h1 className="text-4xl font-medium leading-[1.03] tracking-[-0.075em] text-[#07111F] sm:text-5xl lg:text-7xl">
-              Privacy Policy for Business Hub
+              Privacy Policy for Business Hub BD
             </h1>
 
             <p className="mx-auto mt-6 max-w-2xl text-base font-medium leading-8 text-[#64748B] sm:text-lg">
-              This Privacy Policy explains how Business Hub collects, uses,
+              This Privacy Policy explains how Business Hub BD collects, uses,
               protects, and manages information when clients, visitors, and
               users interact with our website, software, support, and digital
               services.
@@ -376,7 +376,7 @@ export default function PrivacyPolicyPage() {
               className="soft-card rounded-[1.8rem] border border-white bg-white p-6 sm:p-8"
             >
               <p className="text-sm font-medium leading-7 text-[#64748B]">
-                Business Hub provides IT solutions, software development,
+                Business Hub BD provides IT solutions, software development,
                 websites, ERP, CRM, POS, payroll, accounting systems, digital
                 automation, and related support services. By using our website or
                 services, you agree to the practices described in this Privacy
@@ -482,7 +482,7 @@ export default function PrivacyPolicyPage() {
             >
               <div className="brand-gradient p-6 text-white sm:p-8">
                 <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.24em] text-white/78">
-                  Contact Business Hub
+                  Contact Business Hub BD
                 </p>
 
                 <h2 className="text-3xl font-medium tracking-[-0.065em] sm:text-4xl">
@@ -491,7 +491,7 @@ export default function PrivacyPolicyPage() {
 
                 <p className="mt-4 max-w-2xl text-sm font-medium leading-7 text-white/82">
                   For privacy requests, data questions, or support concerns,
-                  contact Business Hub using the details below.
+                  contact Business Hub BD using the details below.
                 </p>
               </div>
 

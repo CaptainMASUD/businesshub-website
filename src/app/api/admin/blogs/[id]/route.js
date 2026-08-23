@@ -17,7 +17,7 @@ function serializeBlog(blog) {
     type: blog.type || "Blog Post",
     imageUrl: blog.imageUrl || "",
     imagePublicId: blog.imagePublicId || "",
-    authorName: blog.authorName || "Business Hub",
+    authorName: blog.authorName || "Business Hub BD",
     status: blog.status || "published",
     createdAt: blog.createdAt,
     updatedAt: blog.updatedAt,
@@ -76,7 +76,7 @@ export async function PATCH(req, context) {
     blog.content = String(formData.get("content") || "").trim();
     blog.category = String(formData.get("category") || "Blog Posts");
     blog.type = String(formData.get("type") || "Blog Post").trim();
-    blog.authorName = String(formData.get("authorName") || "Business Hub").trim();
+    blog.authorName = String(formData.get("authorName") || "Business Hub BD").trim();
     blog.status = String(formData.get("status") || "published");
 
     if (!blog.title || !blog.desc) {

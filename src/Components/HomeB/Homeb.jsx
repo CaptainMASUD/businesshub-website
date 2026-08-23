@@ -70,7 +70,7 @@ const BusinessHubWebsite = () => {
       image: img3,
       title: "Your Success, Our Mission",
       subtitle: "Partnership that drives results",
-      description: "Join hundreds of successful companies who trust Business Hub for their growth journey.",
+      description: "Join hundreds of successful companies who trust Business Hub BD for their growth journey.",
     },
   ]
 
@@ -134,7 +134,7 @@ const BusinessHubWebsite = () => {
       position: "CEO",
       rating: 5,
       comment:
-        "Business Hub transformed our operations completely. Their strategic consulting helped us increase revenue by 150% in just 6 months. The team's expertise is unmatched.",
+        "Business Hub BD transformed our operations completely. Their strategic consulting helped us increase revenue by 150% in just 6 months. The team's expertise is unmatched.",
       image: "/images/client-sarah.jpg",
     },
     {
@@ -152,7 +152,7 @@ const BusinessHubWebsite = () => {
       position: "Operations Manager",
       rating: 5,
       comment:
-        "Professional, reliable, and results-driven. Business Hub's process optimization saved us 40% in operational costs while improving our service quality significantly.",
+        "Professional, reliable, and results-driven. Business Hub BD's process optimization saved us 40% in operational costs while improving our service quality significantly.",
       image: "/images/client-emily.jpg",
     },
   ]
@@ -211,7 +211,7 @@ const BusinessHubWebsite = () => {
           <div className="flex justify-between items-center h-20">
             <motion.div whileHover={{ scale: 1.05 }} className="flex items-center cursor-pointer">
               <div className="text-3xl font-bold bg-gradient-to-r from-blue-600 via-blue-500 to-sky-400 bg-clip-text text-transparent">
-                Business Hub
+                Business Hub BD
               </div>
             </motion.div>
 
@@ -636,7 +636,7 @@ const BusinessHubWebsite = () => {
             transition={{ duration: 0.8 }}
             className="text-center mb-20"
           >
-            <h2 className="text-5xl font-bold mb-6">About Business Hub</h2>
+            <h2 className="text-5xl font-bold mb-6">About Business Hub BD</h2>
             <p className="text-xl opacity-90 max-w-4xl mx-auto leading-relaxed">
               We are a premier business consulting firm dedicated to helping companies achieve sustainable growth,
               operational excellence, and market leadership through innovative strategies and proven methodologies.
@@ -765,7 +765,7 @@ const BusinessHubWebsite = () => {
                 whileHover={{ scale: 1.05 }}
                 className="text-3xl font-bold bg-gradient-to-r from-blue-400 to-sky-300 bg-clip-text text-transparent mb-6"
               >
-                Business Hub
+                Business Hub BD
               </motion.div>
               <p className="text-gray-400 mb-6 text-lg leading-relaxed max-w-md">
                 Your trusted partner for business growth, innovation, and excellence. Transforming companies worldwide
@@ -830,7 +830,7 @@ const BusinessHubWebsite = () => {
           <div className="border-t border-gray-800 mt-12 pt-8">
             <div className="flex flex-col md:flex-row justify-between items-center">
               <p className="text-gray-400 mb-4 md:mb-0">
-                &copy; 2024 Business Hub. All rights reserved. Crafted with excellence.
+                &copy; 2024 Business Hub BD. All rights reserved. Crafted with excellence.
               </p>
               <div className="flex items-center space-x-6 text-gray-400">
                 <div className="flex items-center">

@@ -16,6 +16,7 @@ export default function AppShell({ children }) {
   return (
     <>
       <Toaster position="bottom-center" />
+      <span id="site-top" className="sr-only" aria-hidden="true" />
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />

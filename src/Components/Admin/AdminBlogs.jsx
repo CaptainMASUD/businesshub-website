@@ -18,7 +18,7 @@ const emptyForm = {
   content: "",
   category: "Blog Posts",
   type: "Blog Post",
-  authorName: "Business Hub",
+  authorName: "Business Hub BD",
   status: "published",
   image: null,
 };
@@ -64,7 +64,7 @@ export default function AdminBlogs({ blogs, onBlogsChange, token }) {
       content: blog.content || "",
       category: blog.category || "Blog Posts",
       type: blog.type || "Blog Post",
-      authorName: blog.authorName || "Business Hub",
+      authorName: blog.authorName || "Business Hub BD",
       status: blog.status || "published",
       image: null,
     });
