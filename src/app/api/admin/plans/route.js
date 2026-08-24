@@ -102,11 +102,11 @@ export async function POST(req) {
       { status: 201 }
     );
   } catch (error) {
+    console.error("Admin create plan error:", error);
     return NextResponse.json(
       {
         success: false,
         message: "Unable to create plan.",
-        error: error?.message || String(error),
       },
       { status: 500 }
     );

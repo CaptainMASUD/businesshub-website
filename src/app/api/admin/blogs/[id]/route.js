@@ -31,8 +31,19 @@ function invalidIdResponse() {
   );
 }
 
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024; // 5MB
+const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"];
+
 async function uploadImage(file) {
   if (!file || file.size === 0) return null;
+
+  if (file.size > MAX_IMAGE_SIZE) {
+    throw new Error("Image size must be less than 5MB.");
+  }
+
+  if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+    throw new Error("Only valid image files (JPEG, PNG, WebP, GIF, AVIF) are allowed.");
+  }
 
   const bytes = await file.arrayBuffer();
   const buffer = Buffer.from(bytes);
@@ -69,6 +80,23 @@ export async function PATCH(req, context) {
 
     const formData = await req.formData();
     const image = formData.get("image");
+
+    if (image && image.size > 0) {
+      if (image.size > MAX_IMAGE_SIZE) {
+        return NextResponse.json(
+          { success: false, message: "Image size must be less than 5MB." },
+          { status: 400 }
+        );
+      }
+
+      if (!ALLOWED_IMAGE_TYPES.includes(image.type)) {
+        return NextResponse.json(
+          { success: false, message: "Only valid image files (JPEG, PNG, WebP, GIF, AVIF) are allowed." },
+          { status: 400 }
+        );
+      }
+    }
+
     const uploaded = await uploadImage(image);
 
     blog.title = String(formData.get("title") || "").trim();
@@ -87,7 +115,9 @@ export async function PATCH(req, context) {
     }
 
     if (uploaded) {
-      await deleteFromCloudinary(blog.imagePublicId);
+      if (blog.imagePublicId) {
+        await deleteFromCloudinary(blog.imagePublicId);
+      }
       blog.imageUrl = uploaded.url;
       blog.imagePublicId = uploaded.publicId;
     }
@@ -100,11 +130,11 @@ export async function PATCH(req, context) {
       blog: serializeBlog(blog),
     });
   } catch (error) {
+    console.error("Admin update blog error:", error);
     return NextResponse.json(
       {
         success: false,
         message: "Unable to update blog.",
-        error: error?.message || String(error),
       },
       { status: 500 }
     );
@@ -130,7 +160,9 @@ export async function DELETE(req, context) {
       );
     }
 
-    await deleteFromCloudinary(blog.imagePublicId);
+    if (blog.imagePublicId) {
+      await deleteFromCloudinary(blog.imagePublicId);
+    }
 
     return NextResponse.json({
       success: true,
@@ -138,11 +170,11 @@ export async function DELETE(req, context) {
       blog: serializeBlog(blog),
     });
   } catch (error) {
+    console.error("Admin delete blog error:", error);
     return NextResponse.json(
       {
         success: false,
         message: "Unable to delete blog.",
-        error: error?.message || String(error),
       },
       { status: 500 }
     );

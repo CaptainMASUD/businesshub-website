@@ -21,7 +21,7 @@ const emptyForm = {
   role: "user",
 };
 
-export default function AdminUsers({ currentUserId, onUsersChange, token, users }) {
+export default function AdminUsers({ currentUserId, onUsersChange, users }) {
   const [modalMode, setModalMode] = useState(null);
   const [selectedUser, setSelectedUser] = useState(null);
   const [formData, setFormData] = useState(emptyForm);
@@ -91,7 +91,6 @@ export default function AdminUsers({ currentUserId, onUsersChange, token, users 
         `/api/admin/users/${selectedUser.id}/profile-picture`,
         {
           method: "PATCH",
-          headers: { Authorization: `Bearer ${token}` },
           body: payload,
         }
       );
@@ -127,7 +126,6 @@ export default function AdminUsers({ currentUserId, onUsersChange, token, users 
         `/api/admin/users/${selectedUser.id}/profile-picture`,
         {
           method: "DELETE",
-          headers: { Authorization: `Bearer ${token}` },
         }
       );
       const data = await response.json();
@@ -174,7 +172,6 @@ export default function AdminUsers({ currentUserId, onUsersChange, token, users 
       const response = await fetch(endpoint, {
         method,
         headers: {
-          Authorization: `Bearer ${token}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify(payload),
@@ -209,7 +206,6 @@ export default function AdminUsers({ currentUserId, onUsersChange, token, users 
     try {
       const response = await fetch(`/api/admin/users/${user.id}`, {
         method: "DELETE",
-        headers: { Authorization: `Bearer ${token}` },
       });
       const data = await response.json();
 

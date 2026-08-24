@@ -20,8 +20,19 @@ function serializeBlog(blog) {
   };
 }
 
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024; // 5MB
+const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"];
+
 async function uploadImage(file) {
   if (!file || file.size === 0) return null;
+
+  if (file.size > MAX_IMAGE_SIZE) {
+    throw new Error("Image size must be less than 5MB.");
+  }
+
+  if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+    throw new Error("Only valid image files (JPEG, PNG, WebP, GIF, AVIF) are allowed.");
+  }
 
   const bytes = await file.arrayBuffer();
   const buffer = Buffer.from(bytes);
@@ -42,14 +53,22 @@ export async function GET(req) {
 
   if (!auth.ok) return auth.res;
 
-  const blogs = await Blog.find({})
-    .sort({ createdAt: -1, _id: -1 })
-    .lean();
+  try {
+    const blogs = await Blog.find({})
+      .sort({ createdAt: -1, _id: -1 })
+      .lean();
 
-  return NextResponse.json({
-    success: true,
-    blogs: blogs.map(serializeBlog),
-  });
+    return NextResponse.json({
+      success: true,
+      blogs: blogs.map(serializeBlog),
+    });
+  } catch (error) {
+    console.error("Admin get blogs error:", error);
+    return NextResponse.json(
+      { success: false, message: "Unable to retrieve blogs." },
+      { status: 500 }
+    );
+  }
 }
 
 export async function POST(req) {
@@ -71,6 +90,20 @@ export async function POST(req) {
     if (!title || !desc || !image || image.size === 0) {
       return NextResponse.json(
         { success: false, message: "Title, description, and image are required." },
+        { status: 400 }
+      );
+    }
+
+    if (image.size > MAX_IMAGE_SIZE) {
+      return NextResponse.json(
+        { success: false, message: "Image size must be less than 5MB." },
+        { status: 400 }
+      );
+    }
+
+    if (!ALLOWED_IMAGE_TYPES.includes(image.type)) {
+      return NextResponse.json(
+        { success: false, message: "Only valid image files (JPEG, PNG, WebP, GIF, AVIF) are allowed." },
         { status: 400 }
       );
     }
@@ -97,11 +130,13 @@ export async function POST(req) {
       { status: 201 }
     );
   } catch (error) {
+    console.error("Admin create blog error:", error);
     return NextResponse.json(
       {
         success: false,
-        message: "Unable to create blog.",
-        error: error?.message || String(error),
+        message: error?.message?.includes("5MB") || error?.message?.includes("image files")
+          ? error.message
+          : "Unable to create blog.",
       },
       { status: 500 }
     );

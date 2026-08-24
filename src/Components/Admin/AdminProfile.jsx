@@ -15,7 +15,6 @@ export default function AdminProfile({
   adminUser,
   onProfileRemove,
   onProfileUpload,
-  token,
 }) {
   const fileInputRef = useRef(null);
   const [passwordForm, setPasswordForm] = useState(emptyPassword);
@@ -52,7 +51,6 @@ export default function AdminProfile({
       const response = await fetch("/api/auth/password", {
         method: "PATCH",
         headers: {
-          Authorization: `Bearer ${token}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({

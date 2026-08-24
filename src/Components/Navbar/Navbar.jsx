@@ -39,7 +39,7 @@ const serviceGroups = [
     items: [
       {
         name: "ERP Solutions",
-        href: "/services#erp-solutions",
+        href: "/products",
         description: "Connected ERP systems for finance, operations, people and growth.",
         icon: Boxes,
       },
@@ -101,7 +101,7 @@ const erpProducts = [
     name: "Business Hub SUITE",
     shortName: "SUITE",
     badge: "Complete ERP",
-    href: "/#products",
+    href: "/products/suite",
     image: suiteLogoUrl,
     description: "Full ERP for growing and enterprise operations.",
   },
@@ -109,7 +109,7 @@ const erpProducts = [
     name: "Business Hub SUITE LITE",
     shortName: "SUITE LITE",
     badge: "SME ERP",
-    href: "/#products",
+    href: "/products/suite-lite",
     image: suiteLiteLogoUrl,
     description: "Essential ERP built for small and medium businesses.",
   },
@@ -117,7 +117,7 @@ const erpProducts = [
     name: "Custom ERP",
     shortName: "Custom ERP",
     badge: "Built Around You",
-    href: "/contact",
+    href: "/products",
     image: null,
     description: "A tailored ERP designed around your exact workflow.",
   },
@@ -140,9 +140,8 @@ export default function Navbar() {
   useEffect(() => {
     const loadUser = () => {
       try {
-        const token = localStorage.getItem("token");
         const user = JSON.parse(localStorage.getItem("user") || "null");
-        setAuthUser(token && user ? user : null);
+        setAuthUser(user);
       } catch {
         setAuthUser(null);
       }
@@ -234,7 +233,8 @@ export default function Navbar() {
   const userName = authUser?.fullName || authUser?.username || "User";
   const dashboardHref = authUser?.role === "admin" ? "/admin" : "/account";
   const isAboutRoute = pathname === "/about" || pathname.startsWith("/about/");
-  const isServicesRoute = isActiveRoute("/services");
+  const isServicesRoute =
+    isActiveRoute("/services") || isActiveRoute("/products");
 
   const closeMenus = () => {
     setIsProfileOpen(false);
@@ -268,7 +268,6 @@ export default function Navbar() {
       // Logout should still continue locally even if API logout fails.
     }
 
-    localStorage.removeItem("token");
     localStorage.removeItem("user");
     window.dispatchEvent(new Event("auth:change"));
     setAuthUser(null);
@@ -324,10 +323,8 @@ export default function Navbar() {
         }
 
         .services-mega-menu {
-          transform: translateX(-50%);
           transform-origin: top center;
-          animation: servicesDrop 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-          will-change: transform, opacity;
+          animation: servicesDrop 0.18s ease-out both;
         }
 
         .service-nav-trigger {
@@ -349,7 +346,7 @@ export default function Navbar() {
         }
 
         .erp-menu-card:hover .erp-menu-image {
-          transform: scale(1.055);
+          opacity: 0.96;
         }
 
         .erp-menu-card:hover .erp-menu-arrow {
@@ -374,11 +371,11 @@ export default function Navbar() {
         @keyframes servicesDrop {
           from {
             opacity: 0;
-            transform: translate(-50%, -8px) scale(0.985);
+            transform: translateY(-8px);
           }
           to {
             opacity: 1;
-            transform: translate(-50%, 0) scale(1);
+            transform: none;
           }
         }
 
@@ -522,14 +519,14 @@ export default function Navbar() {
               <div
                 onMouseEnter={openServicesMenu}
                 onMouseLeave={scheduleServicesClose}
-                className="services-mega-menu fixed left-1/2 top-[82px] z-[70] w-[min(1180px,calc(100vw-36px))]"
+                className="services-mega-menu fixed inset-x-0 top-[82px] z-[70] px-[18px]"
               >
                 <div
                   className="absolute -top-3 left-0 right-0 h-3"
                   aria-hidden="true"
                 />
 
-                <div className="overflow-hidden rounded-[1.45rem] border border-[#E4E7F2] bg-white p-2.5 shadow-[0_28px_72px_rgba(15,23,42,0.15)]">
+                <div className="mx-auto w-full max-w-[1180px] overflow-hidden rounded-[1.45rem] border border-[#E1E5EE] bg-white p-2.5 shadow-[0_24px_64px_rgba(15,23,42,0.13)]">
                   <div className="grid grid-cols-[320px_minmax(0,1fr)_245px] gap-2.5">
                     {/* Featured ERP products */}
                     <section className="rounded-[1.15rem] bg-[#F7F7FF] p-3">
@@ -543,13 +540,13 @@ export default function Navbar() {
                               New
                             </span>
                           </div>
-                          <p className="mt-0.5 text-[10.5px] font-medium text-[#7A8295]">
+                          <p className="mt-0.5 text-[11px] font-medium text-[#667085]">
                             Choose the system that fits your business.
                           </p>
                         </div>
 
                         <Link
-                          href="/#products"
+                          href="/products"
                           onClick={closeMenus}
                           className="inline-flex shrink-0 items-center gap-1 text-[11px] font-bold text-[#4F46E5] transition hover:text-[#4338CA]"
                         >
@@ -572,7 +569,7 @@ export default function Navbar() {
                                   src={product.image}
                                   alt={`${product.name} ERP`}
                                   loading="lazy"
-                                  className="erp-menu-image h-[68px] w-[98px] scale-[1.42] object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.5]"
+                                  className="erp-menu-image h-[66px] w-[100px] object-contain transition-opacity duration-200"
                                 />
                               ) : (
                                 <div className="flex h-full w-full items-center justify-center rounded-[0.8rem] bg-[linear-gradient(135deg,#EEF2FF_0%,#F8F7FF_48%,#E8E7FF_100%)]">
@@ -582,7 +579,7 @@ export default function Navbar() {
                                 </div>
                               )}
 
-                              <span className="absolute left-1.5 top-1.5 rounded-full border border-[#E7E9F2] bg-white/95 px-1.5 py-0.5 text-[7.5px] font-bold text-[#4F46E5] shadow-sm backdrop-blur-md">
+                              <span className="absolute left-1.5 top-1.5 rounded-full border border-[#E7E9F2] bg-white/95 px-1.5 py-0.5 text-[8px] font-bold text-[#4F46E5] shadow-sm">
                                 {product.badge}
                               </span>
                             </div>
@@ -591,14 +588,14 @@ export default function Navbar() {
                               <p className="text-[15px] font-extrabold tracking-[-0.025em] text-[#111827] transition-colors group-hover:text-[#4F46E5]">
                                 {product.shortName}
                               </p>
-                              <p className="mt-1 line-clamp-2 text-[10.5px] font-medium leading-4 text-[#7A8295]">
+                              <p className="mt-1 line-clamp-2 text-[11px] font-medium leading-4 text-[#667085]">
                                 {product.description}
                               </p>
                             </div>
 
                             <ArrowUpRight
                               size={14}
-                              className="erp-menu-arrow shrink-0 text-[#A7ADBD] transition duration-200 group-hover:text-[#4F46E5]"
+                              className="erp-menu-arrow shrink-0 text-[#98A2B3] transition duration-200 group-hover:text-[#4F46E5]"
                             />
                           </Link>
                         ))}
@@ -612,7 +609,7 @@ export default function Navbar() {
                           <p className="text-[16px] font-extrabold tracking-[-0.025em] text-[#111827]">
                             Services
                           </p>
-                          <p className="mt-0.5 text-[11px] font-medium text-[#7A8295]">
+                          <p className="mt-0.5 text-[11px] font-medium text-[#667085]">
                             Technology services for building and growing your business.
                           </p>
                         </div>
@@ -638,7 +635,7 @@ export default function Navbar() {
                               onClick={closeMenus}
                               className="service-menu-item group relative flex min-h-[72px] items-center gap-3.5 rounded-[0.95rem] px-3 py-2.5 transition-all duration-200 hover:bg-[#EEF2FF]"
                             >
-                              <span className="service-menu-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-[0.82rem] border border-[#E5E8F1] bg-white text-[#737B96] shadow-[0_5px_14px_rgba(15,23,42,0.04)] transition duration-200">
+                              <span className="service-menu-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-[0.82rem] border border-[#E5E8F1] bg-white text-[#667085] shadow-[0_5px_14px_rgba(15,23,42,0.04)] transition duration-200">
                                 <Icon size={20} strokeWidth={2} />
                               </span>
 
@@ -646,14 +643,14 @@ export default function Navbar() {
                                 <span className="block text-[16px] font-extrabold leading-5 tracking-[-0.025em] text-[#111827] transition-colors group-hover:text-[#4F46E5]">
                                   {service.name}
                                 </span>
-                                <span className="mt-1 block truncate whitespace-nowrap text-[10.5px] font-medium leading-4 text-[#7A8295] transition-colors group-hover:text-[#646D84]">
+                                <span className="mt-1 block truncate whitespace-nowrap text-[11px] font-medium leading-4 text-[#667085] transition-colors group-hover:text-[#646D84]">
                                   {service.description}
                                 </span>
                               </span>
 
                               <ArrowUpRight
                                 size={13}
-                                className="service-menu-arrow absolute right-2.5 top-2.5 text-[#B3B8C7] opacity-80 transition duration-200"
+                                className="service-menu-arrow absolute right-2.5 top-2.5 text-[#98A2B3] opacity-80 transition duration-200"
                               />
                             </Link>
                           );
@@ -663,7 +660,7 @@ export default function Navbar() {
 
                     {/* ERP CTA */}
                     <aside className="flex min-h-full flex-col rounded-[1.1rem] bg-[#F8F9FF] p-4">
-                      <span className="inline-flex w-fit rounded-full border border-[#E7E9F2] bg-white px-2.5 py-1 text-[9.5px] font-bold text-[#4F46E5] shadow-sm">
+                      <span className="inline-flex w-fit rounded-full border border-[#E7E9F2] bg-white px-2.5 py-1 text-[10px] font-bold text-[#4F46E5] shadow-sm">
                         Business Hub BD
                       </span>
 
@@ -677,7 +674,7 @@ export default function Navbar() {
 
                       <div className="mt-4 grid gap-1.5">
                         <Link
-                          href="/#products"
+                          href="/products"
                           onClick={closeMenus}
                           className="group flex items-center justify-between rounded-[0.8rem] bg-white px-3 py-2.5 text-[11px] font-bold text-[#4B5568] transition hover:bg-[#EEF2FF] hover:text-[#4F46E5]"
                         >
@@ -951,7 +948,7 @@ export default function Navbar() {
                                   </span>
                                 </div>
                                 <Link
-                                  href="/#products"
+                                  href="/products"
                                   onClick={closeMenus}
                                   className="text-[11px] font-bold text-[#4F46E5]"
                                 >
@@ -973,7 +970,7 @@ export default function Navbar() {
                                           src={product.image}
                                           alt={`${product.name} ERP`}
                                           loading="lazy"
-                                          className="h-full w-full scale-[1.35] object-contain mix-blend-multiply"
+                                          className="h-full w-full object-contain"
                                         />
                                       ) : (
                                         <div className="flex h-full w-full items-center justify-center rounded-[0.6rem] bg-[linear-gradient(135deg,#EEF2FF_0%,#F8F7FF_100%)] text-[#4F46E5]">
@@ -983,17 +980,17 @@ export default function Navbar() {
                                     </div>
 
                                     <div className="min-w-0 flex-1">
-                                      <p className="truncate text-[13.5px] font-extrabold text-[#111827] group-active:text-[#4F46E5]">
+                                      <p className="truncate text-[14px] font-extrabold text-[#111827] group-active:text-[#4F46E5]">
                                         {product.shortName}
                                       </p>
-                                      <p className="mt-0.5 text-[10.5px] font-semibold leading-4 text-[#8A90A3]">
+                                      <p className="mt-0.5 text-[11px] font-semibold leading-4 text-[#8A90A3]">
                                         {product.description}
                                       </p>
                                     </div>
 
                                     <ArrowUpRight
                                       size={14}
-                                      className="shrink-0 text-[#B7BBC7]"
+                                      className="shrink-0 text-[#98A2B3]"
                                     />
                                   </Link>
                                 ))}
@@ -1024,14 +1021,14 @@ export default function Navbar() {
                                       <span className="block text-[15px] font-extrabold tracking-[-0.02em] text-[#111827] transition-colors group-hover:text-[#4F46E5]">
                                         {service.name}
                                       </span>
-                                      <span className="mt-0.5 block truncate whitespace-nowrap text-[10.5px] font-medium leading-4 text-[#8A90A3]">
+                                      <span className="mt-0.5 block truncate whitespace-nowrap text-[11px] font-medium leading-4 text-[#8A90A3]">
                                         {service.description}
                                       </span>
                                     </span>
 
                                     <ArrowUpRight
                                       size={14}
-                                      className="shrink-0 text-[#B7BBC7] transition group-hover:text-[#4F46E5]"
+                                      className="shrink-0 text-[#98A2B3] transition group-hover:text-[#4F46E5]"
                                     />
                                   </Link>
                                 );
@@ -1125,7 +1122,7 @@ export default function Navbar() {
                     <p className="text-sm font-extrabold text-[#111827]">
                       Have a project in mind?
                     </p>
-                    <p className="mt-1.5 text-xs font-medium leading-5 text-[#7A8295]">
+                    <p className="mt-1.5 text-xs font-medium leading-5 text-[#667085]">
                       Tell us what you need and we&apos;ll help you choose the right solution.
                     </p>
                   </div>

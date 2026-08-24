@@ -55,9 +55,6 @@ const connectDB = async () => {
     if (!cached.promise) {
       const uri = buildMongoUri();
 
-      // ✅ DEBUG: shows what THIS request is using
-      console.log("✅ Mongo URI being used:", uri);
-
       cached.promise = mongoose
         .connect(uri, {
           autoIndex: true,

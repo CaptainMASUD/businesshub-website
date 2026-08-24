@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { useNavigate } from "react-router-dom"
+import { useRouter } from "next/navigation"
 import { motion } from "framer-motion"
 import {
   Mail,
@@ -21,7 +21,7 @@ const BG_IMAGE =
   "https://plus.unsplash.com/premium_photo-1771875978314-42ace1d0eaee?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
 
 const LoginForm = ({ onLoginSuccess }) => {
-  const navigate = useNavigate()
+  const router = useRouter()
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -47,13 +47,13 @@ const LoginForm = ({ onLoginSuccess }) => {
     setError("")
 
     try {
-      const response = await fetch("https://businesshub-captains-it-api.vercel.app/api/users/login", {
+      const response = await fetch("/api/auth/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          email: formData.email,
+          identifier: formData.email,
           password: formData.password,
         }),
       })
@@ -61,57 +61,23 @@ const LoginForm = ({ onLoginSuccess }) => {
       const data = await response.json()
 
       if (response.ok) {
-        localStorage.setItem("token", data.token)
-
-        try {
-          const tokenPayload = JSON.parse(atob(data.token.split(".")[1]))
-          const userResponse = await fetch(
-            `https://businesshub-captains-it-api.vercel.app/api/users/users/${tokenPayload.id}`,
-            {
-              headers: {
-                Authorization: `Bearer ${data.token}`,
-              },
-            }
-          )
-
-          if (userResponse.ok) {
-            const userData = await userResponse.json()
-            localStorage.setItem(
-              "user",
-              JSON.stringify({
-                id: userData._id,
-                username: userData.username,
-                email: userData.email,
-                role: userData.role,
-                isActive: userData.isActive,
-                status: userData.status,
-              })
-            )
-          }
-        } catch (tokenError) {
-          console.error("Error fetching user data:", tokenError)
-          localStorage.setItem(
-            "user",
-            JSON.stringify({
-              email: formData.email,
-              lastLogin: data.lastLogin,
-              status: data.status,
-            })
-          )
+        if (data.user) {
+          localStorage.setItem("user", JSON.stringify(data.user))
+          window.dispatchEvent(new Event("auth:change"))
         }
 
-        setSuccess("Login successful! Redirecting to admin...")
+        setSuccess("Login successful! Redirecting...")
 
         setTimeout(() => {
           if (onLoginSuccess) {
-            onLoginSuccess(data.user, data.token)
+            onLoginSuccess(data.user)
           }
-          navigate("/admin")
-        }, 1500)
+          router.push(data.user?.role === "admin" ? "/admin" : "/account")
+        }, 1000)
       } else {
         setError(data.message || "Login failed. Please try again.")
       }
-    } catch (error) {
+    } catch {
       setError("Network error. Please check your connection.")
     } finally {
       setLoading(false)
@@ -329,7 +295,7 @@ const LoginForm = ({ onLoginSuccess }) => {
               Don&apos;t have an account?{" "}
               <button
                 type="button"
-                onClick={() => navigate("/register")}
+                onClick={() => router.push("/register")}
                 className="font-semibold text-violet-200 transition-colors hover:text-white"
               >
                 Create account

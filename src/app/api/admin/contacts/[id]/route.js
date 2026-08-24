@@ -52,11 +52,11 @@ export async function PATCH(req, context) {
       contact: serializeContact(contact),
     });
   } catch (error) {
+    console.error("Admin update contact error:", error);
     return NextResponse.json(
       {
         success: false,
         message: "Unable to update contact message.",
-        error: error?.message || String(error),
       },
       { status: 500 }
     );
@@ -88,11 +88,11 @@ export async function DELETE(req, context) {
       contact: serializeContact(contact),
     });
   } catch (error) {
+    console.error("Admin delete contact error:", error);
     return NextResponse.json(
       {
         success: false,
         message: "Unable to delete contact message.",
-        error: error?.message || String(error),
       },
       { status: 500 }
     );

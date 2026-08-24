@@ -80,9 +80,16 @@ export async function POST(req) {
       );
     }
 
-    if (password.length < 6) {
+    if (password.length < 8) {
       return NextResponse.json(
-        { success: false, message: "Password must be at least 6 characters." },
+        { success: false, message: "Password must be at least 8 characters." },
+        { status: 400 }
+      );
+    }
+
+    if (password.length > 128) {
+      return NextResponse.json(
+        { success: false, message: "Password is too long (maximum 128 characters)." },
         { status: 400 }
       );
     }
@@ -116,11 +123,11 @@ export async function POST(req) {
       { status: 201 }
     );
   } catch (error) {
+    console.error("Admin create user error:", error);
     return NextResponse.json(
       {
         success: false,
         message: "Unable to create user.",
-        error: error?.message || String(error),
       },
       { status: 500 }
     );

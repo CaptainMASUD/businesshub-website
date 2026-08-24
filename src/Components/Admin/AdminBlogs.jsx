@@ -25,7 +25,7 @@ const emptyForm = {
 
 const categories = ["Blog Posts", "Announcements", "Product Updates"];
 
-export default function AdminBlogs({ blogs, onBlogsChange, token }) {
+export default function AdminBlogs({ blogs, onBlogsChange }) {
   const [modalMode, setModalMode] = useState(null);
   const [selectedBlog, setSelectedBlog] = useState(null);
   const [formData, setFormData] = useState(emptyForm);
@@ -113,7 +113,6 @@ export default function AdminBlogs({ blogs, onBlogsChange, token }) {
         isEditing ? `/api/admin/blogs/${selectedBlog.id}` : "/api/admin/blogs",
         {
           method: isEditing ? "PATCH" : "POST",
-          headers: { Authorization: `Bearer ${token}` },
           body: payload,
         }
       );
@@ -147,7 +146,6 @@ export default function AdminBlogs({ blogs, onBlogsChange, token }) {
     try {
       const response = await fetch(`/api/admin/blogs/${blog.id}`, {
         method: "DELETE",
-        headers: { Authorization: `Bearer ${token}` },
       });
       const data = await response.json();
 

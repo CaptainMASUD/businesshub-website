@@ -20,9 +20,25 @@ export async function PATCH(req) {
       );
     }
 
-    if (newPassword.length < 6) {
+    if (newPassword.length < 8) {
       return NextResponse.json(
-        { success: false, message: "New password must be at least 6 characters." },
+        { success: false, message: "New password must be at least 8 characters long." },
+        { status: 400 }
+      );
+    }
+
+    if (newPassword.length > 128) {
+      return NextResponse.json(
+        { success: false, message: "Password is too long (maximum 128 characters)." },
+        { status: 400 }
+      );
+    }
+
+    const hasLetter = /[a-zA-Z]/.test(newPassword);
+    const hasNumber = /[0-9]/.test(newPassword);
+    if (!hasLetter || !hasNumber) {
+      return NextResponse.json(
+        { success: false, message: "New password must contain at least one letter and one number." },
         { status: 400 }
       );
     }
@@ -50,14 +66,14 @@ export async function PATCH(req) {
 
     return NextResponse.json({
       success: true,
-      message: "Password updated.",
+      message: "Password updated successfully.",
     });
   } catch (error) {
+    console.error("Password update error:", error);
     return NextResponse.json(
       {
         success: false,
-        message: "Unable to update password.",
-        error: error?.message || String(error),
+        message: "Unable to update password. Please try again.",
       },
       { status: 500 }
     );

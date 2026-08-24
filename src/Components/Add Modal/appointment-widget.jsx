@@ -56,14 +56,19 @@ export function AppointmentWidget() {
     setIsSubmitting(true)
 
     try {
-      const token = localStorage.getItem("token")
-      const response = await fetch("https://businesshub-captains-it-api.vercel.app/api/appointments", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          ...(token && { Authorization: `Bearer ${token}` }),
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          name: formData.clientName,
+          phone: formData.phoneNo,
+          email: `${formData.clientName.trim().replace(/\s+/g, ".").toLowerCase() || "guest"}@appointment.businesshubbd.com`,
+          projectType: "Appointment",
+          subject: `Appointment Booking for ${formData.meetingDate} at ${formData.meetingTime}`,
+          message: `Address: ${formData.address}\nSchedule: ${formData.meetingDate} ${formData.meetingTime}\nNote: ${formData.message || "No additional note"}`,
+        }),
       })
 
       const data = await response.json()

@@ -289,16 +289,6 @@ export default function AuthForm({ mode }) {
         return;
       }
 
-      /*
-       * Keep this only if your current API still returns a bearer token.
-       * For stronger XSS protection, the API should instead set an
-       * HttpOnly + Secure + SameSite cookie and the client should not store
-       * auth tokens in localStorage.
-       */
-      if (typeof data?.token === "string" && data.token) {
-        localStorage.setItem("token", data.token);
-      }
-
       if (data?.user && typeof data.user === "object") {
         localStorage.setItem("user", JSON.stringify(data.user));
       }

@@ -19,16 +19,14 @@ function serializeContact(contact) {
 
 export async function POST(req) {
   try {
-    await connectDB();
-
     const body = await req.json();
     const payload = {
-      name: String(body.name || "").trim(),
-      phone: String(body.phone || "").trim(),
-      email: String(body.email || "").trim().toLowerCase(),
-      projectType: String(body.projectType || "").trim(),
-      subject: String(body.subject || "").trim(),
-      message: String(body.message || "").trim(),
+      name: String(body.name || "").trim().slice(0, 100),
+      phone: String(body.phone || "").trim().slice(0, 30),
+      email: String(body.email || "").trim().toLowerCase().slice(0, 100),
+      projectType: String(body.projectType || "").trim().slice(0, 100),
+      subject: String(body.subject || "").trim().slice(0, 200),
+      message: String(body.message || "").trim().slice(0, 5000),
     };
 
     if (
@@ -45,6 +43,16 @@ export async function POST(req) {
       );
     }
 
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(payload.email)) {
+      return NextResponse.json(
+        { success: false, message: "Please provide a valid email address." },
+        { status: 400 }
+      );
+    }
+
+    await connectDB();
+
     const contact = await ContactMessage.create(payload);
 
     return NextResponse.json(
@@ -56,11 +64,11 @@ export async function POST(req) {
       { status: 201 }
     );
   } catch (error) {
+    console.error("Contact form error:", error);
     return NextResponse.json(
       {
         success: false,
-        message: "Unable to send message.",
-        error: error?.message || String(error),
+        message: "Unable to send message. Please try again later.",
       },
       { status: 500 }
     );

@@ -106,11 +106,11 @@ export async function PATCH(req, context) {
       plan: serializePlan(plan),
     });
   } catch (error) {
+    console.error("Admin update plan error:", error);
     return NextResponse.json(
       {
         success: false,
         message: "Unable to update plan.",
-        error: error?.message || String(error),
       },
       { status: 500 }
     );
@@ -142,11 +142,11 @@ export async function DELETE(req, context) {
       plan: serializePlan(plan),
     });
   } catch (error) {
+    console.error("Admin delete plan error:", error);
     return NextResponse.json(
       {
         success: false,
         message: "Unable to delete plan.",
-        error: error?.message || String(error),
       },
       { status: 500 }
     );

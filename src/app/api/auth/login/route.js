@@ -61,6 +61,13 @@ export async function POST(req) {
       );
     }
 
+    if (password.length > 128) {
+      return NextResponse.json(
+        { success: false, message: "Invalid credentials." },
+        { status: 401 }
+      );
+    }
+
     await connectDB();
 
     const user = await User.findOne({
@@ -87,18 +94,17 @@ export async function POST(req) {
     const response = NextResponse.json({
       success: true,
       message: "Login successful.",
-      token,
       user: cleanUser(user),
     });
 
     setTokenCookie(response, token);
     return response;
   } catch (error) {
+    console.error("Login error:", error);
     return NextResponse.json(
       {
         success: false,
-        message: "Login failed.",
-        error: error?.message || String(error),
+        message: "Login failed. Please try again.",
       },
       { status: 500 }
     );

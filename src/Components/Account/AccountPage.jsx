@@ -24,7 +24,6 @@ export default function AccountPage() {
   const router = useRouter();
   const fileInputRef = useRef(null);
 
-  const [token, setToken] = useState("");
   const [user, setUser] = useState(null);
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
@@ -34,10 +33,9 @@ export default function AccountPage() {
 
   useEffect(() => {
     try {
-      const storedToken = localStorage.getItem("token") || "";
       const storedUser = JSON.parse(localStorage.getItem("user") || "null");
 
-      if (!storedToken || !storedUser) {
+      if (!storedUser) {
         router.replace("/login");
         return;
       }
@@ -48,7 +46,6 @@ export default function AccountPage() {
       }
 
       queueMicrotask(() => {
-        setToken(storedToken);
         setUser(storedUser);
       });
     } catch {
@@ -82,9 +79,6 @@ export default function AccountPage() {
 
       const response = await fetch("/api/auth/profile-picture", {
         method: "PATCH",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
         body: formData,
       });
       const data = await response.json();
@@ -110,9 +104,6 @@ export default function AccountPage() {
     try {
       const response = await fetch("/api/auth/profile-picture", {
         method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
       });
       const data = await response.json();
 
@@ -145,7 +136,6 @@ export default function AccountPage() {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(passwordForm),
       });
@@ -172,7 +162,6 @@ export default function AccountPage() {
       // Local logout should still complete if the API call fails.
     }
 
-    localStorage.removeItem("token");
     localStorage.removeItem("user");
     window.dispatchEvent(new Event("auth:change"));
     router.push("/login");

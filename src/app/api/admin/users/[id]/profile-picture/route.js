@@ -42,6 +42,9 @@ async function uploadImage(file) {
   return result;
 }
 
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024; // 5MB
+const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"];
+
 export async function PATCH(req, context) {
   const auth = requireAdmin(await requireAuth(req));
 
@@ -62,9 +65,16 @@ export async function PATCH(req, context) {
       );
     }
 
-    if (!image.type?.startsWith("image/")) {
+    if (image.size > MAX_IMAGE_SIZE) {
       return NextResponse.json(
-        { success: false, message: "Only image files are allowed." },
+        { success: false, message: "Image size must be less than 5MB." },
+        { status: 400 }
+      );
+    }
+
+    if (!ALLOWED_IMAGE_TYPES.includes(image.type)) {
+      return NextResponse.json(
+        { success: false, message: "Only image files (JPEG, PNG, WebP, GIF, AVIF) are allowed." },
         { status: 400 }
       );
     }
@@ -96,11 +106,11 @@ export async function PATCH(req, context) {
       user: cleanUser(user),
     });
   } catch (error) {
+    console.error("Admin user profile picture update error:", error);
     return NextResponse.json(
       {
         success: false,
         message: "Unable to update user profile picture.",
-        error: error?.message || String(error),
       },
       { status: 500 }
     );
@@ -142,11 +152,11 @@ export async function DELETE(req, context) {
       user: cleanUser(user),
     });
   } catch (error) {
+    console.error("Admin user profile picture delete error:", error);
     return NextResponse.json(
       {
         success: false,
         message: "Unable to remove user profile picture.",
-        error: error?.message || String(error),
       },
       { status: 500 }
     );

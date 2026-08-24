@@ -110,13 +110,13 @@ export async function requireAuth(req) {
       payload,
     };
   } catch (error) {
+    console.error("Auth check failed:", error);
     return {
       ok: false,
       res: NextResponse.json(
         {
           success: false,
           message: "Auth check failed.",
-          error: error?.message || String(error),
         },
         { status: 500 }
       ),

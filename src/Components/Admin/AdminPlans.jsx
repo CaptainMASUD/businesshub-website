@@ -26,7 +26,7 @@ const emptyForm = {
   sortOrder: 0,
 };
 
-export default function AdminPlans({ onPlansChange, plans, token }) {
+export default function AdminPlans({ onPlansChange, plans }) {
   const [modalMode, setModalMode] = useState(null);
   const [selectedPlan, setSelectedPlan] = useState(null);
   const [formData, setFormData] = useState(emptyForm);
@@ -116,7 +116,6 @@ export default function AdminPlans({ onPlansChange, plans, token }) {
         {
           method: isEditing ? "PATCH" : "POST",
           headers: {
-            Authorization: `Bearer ${token}`,
             "Content-Type": "application/json",
           },
           body: JSON.stringify(getPayload()),
@@ -152,7 +151,6 @@ export default function AdminPlans({ onPlansChange, plans, token }) {
     try {
       const response = await fetch(`/api/admin/plans/${plan.id}`, {
         method: "DELETE",
-        headers: { Authorization: `Bearer ${token}` },
       });
       const data = await response.json();
 

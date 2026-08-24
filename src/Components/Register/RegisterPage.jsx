@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { useNavigate } from "react-router-dom"
+import { useRouter } from "next/navigation"
 import { motion } from "framer-motion"
 import {
   User,
@@ -18,7 +18,7 @@ import {
 } from "lucide-react"
 
 const RegisterForm = () => {
-  const navigate = useNavigate()
+  const router = useRouter()
   const [formData, setFormData] = useState({
     username: "",
     email: "",
@@ -53,12 +53,13 @@ const RegisterForm = () => {
     }
 
     try {
-      const response = await fetch("https://businesshub-captains-it-api.vercel.app/api/users/register", {
+      const response = await fetch("/api/auth/register", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
+          fullName: formData.username,
           username: formData.username,
           email: formData.email,
           password: formData.password,
@@ -68,14 +69,19 @@ const RegisterForm = () => {
       const data = await response.json()
 
       if (response.ok) {
-        setSuccess("Registration successful! Redirecting to login...")
+        if (data.user) {
+          localStorage.setItem("user", JSON.stringify(data.user))
+          window.dispatchEvent(new Event("auth:change"))
+        }
+
+        setSuccess("Registration successful! Redirecting...")
         setTimeout(() => {
-          navigate("/login")
-        }, 2000)
+          router.push("/account")
+        }, 1500)
       } else {
         setError(data.message || "Registration failed. Please try again.")
       }
-    } catch (error) {
+    } catch {
       setError("Network error. Please check your connection.")
     } finally {
       setLoading(false)
@@ -326,7 +332,7 @@ const RegisterForm = () => {
               Already have an account?{" "}
               <button
                 type="button"
-                onClick={() => navigate("/login")}
+                onClick={() => router.push("/login")}
                 className="text-green-600 hover:text-green-500 font-semibold transition-colors"
               >
                 Sign in

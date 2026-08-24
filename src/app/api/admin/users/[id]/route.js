@@ -59,11 +59,20 @@ export async function PATCH(req, context) {
       );
     }
 
-    if (password && password.length < 6) {
-      return NextResponse.json(
-        { success: false, message: "Password must be at least 6 characters." },
-        { status: 400 }
-      );
+    if (password) {
+      if (password.length < 8) {
+        return NextResponse.json(
+          { success: false, message: "Password must be at least 8 characters." },
+          { status: 400 }
+        );
+      }
+
+      if (password.length > 128) {
+        return NextResponse.json(
+          { success: false, message: "Password is too long (maximum 128 characters)." },
+          { status: 400 }
+        );
+      }
     }
 
     const duplicateUser = await User.findOne({
@@ -107,11 +116,11 @@ export async function PATCH(req, context) {
       user: serializeUser(user),
     });
   } catch (error) {
+    console.error("Admin update user error:", error);
     return NextResponse.json(
       {
         success: false,
         message: "Unable to update user.",
-        error: error?.message || String(error),
       },
       { status: 500 }
     );
@@ -156,11 +165,11 @@ export async function DELETE(req, context) {
       user: serializeUser(user),
     });
   } catch (error) {
+    console.error("Admin delete user error:", error);
     return NextResponse.json(
       {
         success: false,
         message: "Unable to delete user.",
-        error: error?.message || String(error),
       },
       { status: 500 }
     );

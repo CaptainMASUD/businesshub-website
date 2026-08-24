@@ -16,7 +16,6 @@ export default function AdminDashboard() {
   const router = useRouter();
   const [activeView, setActiveView] = useState("overview");
   const [adminUser, setAdminUser] = useState(null);
-  const [token, setToken] = useState("");
   const [users, setUsers] = useState([]);
   const [blogs, setBlogs] = useState([]);
   const [plans, setPlans] = useState([]);
@@ -34,12 +33,10 @@ export default function AdminDashboard() {
 
   const recentUsers = useMemo(() => users.slice(0, 5), [users]);
 
-  async function loadUsers(authToken) {
+  async function loadUsers() {
     setError("");
 
-    const response = await fetch("/api/admin/users", {
-      headers: { Authorization: `Bearer ${authToken}` },
-    });
+    const response = await fetch("/api/admin/users");
     const data = await response.json();
 
     if (!response.ok) {
@@ -50,10 +47,8 @@ export default function AdminDashboard() {
     setStats(data.stats || {});
   }
 
-  async function loadBlogs(authToken) {
-    const response = await fetch("/api/admin/blogs", {
-      headers: { Authorization: `Bearer ${authToken}` },
-    });
+  async function loadBlogs() {
+    const response = await fetch("/api/admin/blogs");
     const data = await response.json();
 
     if (!response.ok) {
@@ -63,10 +58,8 @@ export default function AdminDashboard() {
     setBlogs(data.blogs || []);
   }
 
-  async function loadPlans(authToken) {
-    const response = await fetch("/api/admin/plans", {
-      headers: { Authorization: `Bearer ${authToken}` },
-    });
+  async function loadPlans() {
+    const response = await fetch("/api/admin/plans");
     const data = await response.json();
 
     if (!response.ok) {
@@ -76,10 +69,8 @@ export default function AdminDashboard() {
     setPlans(data.plans || []);
   }
 
-  async function loadContacts(authToken) {
-    const response = await fetch("/api/admin/contacts", {
-      headers: { Authorization: `Bearer ${authToken}` },
-    });
+  async function loadContacts() {
+    const response = await fetch("/api/admin/contacts");
     const data = await response.json();
 
     if (!response.ok) {
@@ -90,21 +81,19 @@ export default function AdminDashboard() {
   }
 
   useEffect(() => {
-    const storedToken = localStorage.getItem("token");
     const storedUser = JSON.parse(localStorage.getItem("user") || "null");
 
-    if (!storedToken || storedUser?.role !== "admin") {
+    if (storedUser?.role !== "admin") {
       router.replace("/login");
       return;
     }
 
     async function bootstrap() {
       try {
-        await loadUsers(storedToken);
-        await loadBlogs(storedToken);
-        await loadPlans(storedToken);
-        await loadContacts(storedToken);
-        setToken(storedToken);
+        await loadUsers();
+        await loadBlogs();
+        await loadPlans();
+        await loadContacts();
         setAdminUser(storedUser);
       } catch (loadError) {
         setError(loadError?.message || "Unable to load admin data.");
@@ -117,29 +106,25 @@ export default function AdminDashboard() {
   }, [router]);
 
   const refreshUsers = async () => {
-    if (!token) return;
-    await loadUsers(token);
+    await loadUsers();
   };
 
   const refreshBlogs = async () => {
-    if (!token) return;
-    await loadBlogs(token);
+    await loadBlogs();
   };
 
   const refreshPlans = async () => {
-    if (!token) return;
-    await loadPlans(token);
+    await loadPlans();
   };
 
   const refreshContacts = async () => {
-    if (!token) return;
-    await loadContacts(token);
+    await loadContacts();
   };
 
   const handleLogout = async () => {
     await fetch("/api/auth/logout", { method: "POST" });
-    localStorage.removeItem("token");
     localStorage.removeItem("user");
+    window.dispatchEvent(new Event("auth:change"));
     router.replace("/login");
     router.refresh();
   };
@@ -147,10 +132,11 @@ export default function AdminDashboard() {
   const updateStoredAdmin = (user) => {
     localStorage.setItem("user", JSON.stringify(user));
     setAdminUser(user);
+    window.dispatchEvent(new Event("auth:change"));
   };
 
   const handleProfileUpload = async (file) => {
-    if (!file || !token) return;
+    if (!file) return;
 
     const payload = new FormData();
     payload.append("image", file);
@@ -158,7 +144,6 @@ export default function AdminDashboard() {
     try {
       const response = await fetch("/api/auth/profile-picture", {
         method: "PATCH",
-        headers: { Authorization: `Bearer ${token}` },
         body: payload,
       });
       const data = await response.json();
@@ -177,12 +162,11 @@ export default function AdminDashboard() {
   };
 
   const handleProfileRemove = async () => {
-    if (!token || !adminUser?.profileImageUrl) return;
+    if (!adminUser?.profileImageUrl) return;
 
     try {
       const response = await fetch("/api/auth/profile-picture", {
         method: "DELETE",
-        headers: { Authorization: `Bearer ${token}` },
       });
       const data = await response.json();
 
@@ -272,33 +256,28 @@ export default function AdminDashboard() {
             ) : activeView === "profile" ? (
               <AdminProfile
                 adminUser={adminUser}
-                token={token}
                 onProfileRemove={handleProfileRemove}
                 onProfileUpload={handleProfileUpload}
               />
             ) : activeView === "users" ? (
               <AdminUsers
                 currentUserId={adminUser?.id}
-                token={token}
                 users={users}
                 onUsersChange={refreshUsers}
               />
             ) : activeView === "blogs" ? (
               <AdminBlogs
                 blogs={blogs}
-                token={token}
                 onBlogsChange={refreshBlogs}
               />
             ) : activeView === "plans" ? (
               <AdminPlans
                 plans={plans}
-                token={token}
                 onPlansChange={refreshPlans}
               />
             ) : (
               <AdminContacts
                 contacts={contacts}
-                token={token}
                 onContactsChange={refreshContacts}
               />
             )}

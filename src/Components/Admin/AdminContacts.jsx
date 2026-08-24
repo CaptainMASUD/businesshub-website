@@ -14,7 +14,6 @@ const statusOptions = ["new", "read", "resolved"];
 export default function AdminContacts({
   contacts,
   onContactsChange,
-  token,
 }) {
   const [message, setMessage] = useState("");
   const [search, setSearch] = useState("");
@@ -50,7 +49,6 @@ export default function AdminContacts({
       const response = await fetch(`/api/admin/contacts/${contact.id}`, {
         method: "PATCH",
         headers: {
-          Authorization: `Bearer ${token}`,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ status }),
@@ -85,7 +83,6 @@ export default function AdminContacts({
     try {
       const response = await fetch(`/api/admin/contacts/${contact.id}`, {
         method: "DELETE",
-        headers: { Authorization: `Bearer ${token}` },
       });
       const data = await response.json();
 

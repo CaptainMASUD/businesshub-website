@@ -9,8 +9,68 @@ const manrope = Manrope({
 });
 
 export const metadata = {
-  title: "Business Hub BD",
-  description: "Business Hub BD official website",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://businesshubbd.com"
+  ),
+  title: {
+    default: "Business Hub BD | Modern Software & Business Solutions",
+    template: "%s | Business Hub BD",
+  },
+  description:
+    "Business Hub BD provides modern enterprise software solutions, ERP systems, digital marketing, website development, and business consultation in Bangladesh.",
+  keywords: [
+    "Business Hub BD",
+    "Business Hub",
+    "Business Hub Bangladesh",
+    "ERP Software Bangladesh",
+    "Business Software",
+    "Web Development Dhaka",
+    "Enterprise Solutions",
+    "Digital Marketing",
+    "Tech Insights",
+    "Business Hub Blog",
+  ],
+  authors: [{ name: "Business Hub BD", url: "https://businesshubbd.com" }],
+  creator: "Business Hub BD",
+  publisher: "Business Hub BD",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://businesshubbd.com",
+    siteName: "Business Hub BD",
+    title: "Business Hub BD | Modern Software & Business Solutions",
+    description:
+      "Business Hub BD provides modern enterprise software solutions, ERP systems, digital marketing, website development, and business consultation in Bangladesh.",
+    images: [
+      {
+        url: "/icon.png",
+        width: 512,
+        height: 512,
+        alt: "Business Hub BD Logo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Business Hub BD | Modern Software & Business Solutions",
+    description:
+      "Business Hub BD provides modern enterprise software solutions, ERP systems, and business consultation in Bangladesh.",
+    images: ["/icon.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   icons: {
     icon: "/icon.png",
     shortcut: "/icon.png",
