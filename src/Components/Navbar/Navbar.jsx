@@ -28,7 +28,6 @@ import {
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "Services", href: "/services", dropdown: true },
-  { name: "Website", href: "/website" },
   { name: "About", href: "/about" },
   { name: "Blogs", href: "/blogs" },
   { name: "Contact Us", href: "/contact" },
@@ -52,7 +51,7 @@ const serviceGroups = [
       },
       {
         name: "Web Development",
-        href: "/website",
+        href: "/services#web-development",
         description: "Fast, modern and scalable websites for businesses and brands.",
         icon: Globe2,
       },
@@ -141,8 +140,9 @@ export default function Navbar() {
   useEffect(() => {
     const loadUser = () => {
       try {
+        const token = localStorage.getItem("token");
         const user = JSON.parse(localStorage.getItem("user") || "null");
-        setAuthUser(user);
+        setAuthUser(token && user ? user : null);
       } catch {
         setAuthUser(null);
       }
@@ -269,6 +269,7 @@ export default function Navbar() {
       // Logout should still continue locally even if API logout fails.
     }
 
+    localStorage.removeItem("token");
     localStorage.removeItem("user");
     window.dispatchEvent(new Event("auth:change"));
     setAuthUser(null);
@@ -843,12 +844,12 @@ export default function Navbar() {
       />
 
       <aside
-        className={`fixed right-0 top-0 z-[60] h-full w-[86vw] max-w-[390px] overflow-y-auto bg-[#F4F3FF] shadow-[-30px_0_80px_rgba(17,24,39,0.22)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
+        className={`fixed right-0 top-0 z-[60] h-full w-[92vw] max-w-[390px] overflow-x-hidden overflow-y-auto overscroll-contain bg-[#F4F3FF] shadow-[-30px_0_80px_rgba(17,24,39,0.22)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        <div className="flex min-h-full flex-col p-4">
-          <div className="drawer-card rounded-[1.65rem] border border-[#E3E7FF] bg-white p-4">
+        <div className="flex min-h-full min-w-0 flex-col p-3 min-[360px]:p-4">
+          <div className="drawer-card rounded-[1.45rem] border border-[#E3E7FF] bg-white p-3 min-[360px]:rounded-[1.65rem] min-[360px]:p-4">
             <div className="flex items-center justify-between gap-3">
               <Link
                 href="/"
@@ -883,8 +884,8 @@ export default function Navbar() {
             </div>
           </div>
 
-          <nav className="mt-4">
-            <div className="drawer-card overflow-hidden rounded-[1.65rem] border border-[#E3E7FF] bg-white p-2">
+          <nav className="mt-3 min-w-0 min-[360px]:mt-4">
+            <div className="drawer-card min-w-0 overflow-hidden rounded-[1.45rem] border border-[#E3E7FF] bg-white p-2 min-[360px]:rounded-[1.65rem]">
               {navLinks.map((link, index) => {
                 const isActive = isActiveRoute(link.href);
 
@@ -902,7 +903,7 @@ export default function Navbar() {
                         onClick={() =>
                           setIsMobileServicesOpen((current) => !current)
                         }
-                        className={`group flex w-full cursor-pointer items-center justify-between rounded-[1.1rem] px-4 py-4 text-[15px] font-bold transition ${
+                        className={`group flex w-full min-w-0 cursor-pointer items-center justify-between rounded-[1rem] px-3 py-3 text-[14px] font-bold transition min-[360px]:rounded-[1.1rem] min-[360px]:px-4 min-[360px]:py-4 min-[360px]:text-[15px] ${
                           isServicesRoute || isMobileServicesOpen
                             ? "bg-[#EEF2FF] text-[#4F46E5]"
                             : "text-[#64748B] hover:bg-[#F8FAFF] hover:text-[#4F46E5]"
@@ -937,11 +938,11 @@ export default function Navbar() {
                         }`}
                       >
                         <div className="overflow-hidden">
-                          <div className="mx-2 mb-2 mt-1 rounded-[1rem] border border-[#E7E9FF] bg-[#FBFCFF] p-2">
+                          <div className="mx-1 mb-2 mt-1 min-w-0 rounded-[1rem] border border-[#E7E9FF] bg-[#FBFCFF] p-2 min-[360px]:mx-2">
                             <div className="px-1 pb-1">
-                              <div className="mb-2 flex items-center justify-between gap-3">
-                                <div className="flex items-center gap-2">
-                                  <p className="text-[13px] font-extrabold text-[#111827]">
+                              <div className="mb-2 flex min-w-0 items-center justify-between gap-2">
+                                <div className="flex min-w-0 items-center gap-1.5 min-[360px]:gap-2">
+                                  <p className="truncate text-[12px] font-extrabold text-[#111827] min-[360px]:text-[13px]">
                                     ERP Products
                                   </p>
                                   <span className="inline-flex items-center rounded-full bg-[#4F46E5] px-2 py-0.5 text-[7px] font-extrabold uppercase tracking-[0.08em] text-white">
@@ -951,9 +952,9 @@ export default function Navbar() {
                                 <Link
                                   href="/products"
                                   onClick={closeMenus}
-                                  className="text-[11px] font-bold text-[#4F46E5]"
+                                  className="shrink-0 text-[10px] font-bold text-[#4F46E5] min-[360px]:text-[11px]"
                                 >
-                                  Explore ERP
+                                  Explore
                                 </Link>
                               </div>
 
@@ -963,9 +964,9 @@ export default function Navbar() {
                                     key={product.name}
                                     href={product.href}
                                     onClick={closeMenus}
-                                    className="group flex min-h-[70px] items-center gap-3 overflow-hidden rounded-[0.95rem] border border-[#E7E9F2] bg-white p-2 transition active:bg-[#EEF2FF]"
+                                    className="group flex min-h-[56px] min-w-0 items-center gap-2 overflow-hidden rounded-[0.9rem] border border-[#E7E9F2] bg-white p-2 transition active:bg-[#EEF2FF] min-[360px]:min-h-[60px] min-[360px]:gap-2.5"
                                   >
-                                    <div className="relative flex h-[56px] w-[82px] shrink-0 items-center justify-center overflow-hidden rounded-[0.75rem] border border-[#EEF0F6] bg-white p-1.5">
+                                    <div className="relative flex h-[44px] w-[54px] shrink-0 items-center justify-center overflow-hidden rounded-[0.7rem] border border-[#EEF0F6] bg-white p-1 min-[360px]:h-[48px] min-[360px]:w-[62px]">
                                       {product.image ? (
                                         <img
                                           src={product.image}
@@ -981,11 +982,8 @@ export default function Navbar() {
                                     </div>
 
                                     <div className="min-w-0 flex-1">
-                                      <p className="truncate text-[14px] font-extrabold text-[#111827] group-active:text-[#4F46E5]">
+                                      <p className="truncate text-[13px] font-extrabold text-[#111827] group-active:text-[#4F46E5] min-[360px]:text-[14px]">
                                         {product.shortName}
-                                      </p>
-                                      <p className="mt-0.5 text-[11px] font-semibold leading-4 text-[#8A90A3]">
-                                        {product.description}
                                       </p>
                                     </div>
 
@@ -999,9 +997,9 @@ export default function Navbar() {
                             </div>
 
                             <div className="my-2.5 h-px bg-[#E6E8F1]" />
-                            <div className="mb-2 flex items-center justify-between px-1">
-                              <p className="text-[14px] font-extrabold text-[#111827]">Services</p>
-                              <Link href="/services" onClick={closeMenus} className="text-[11px] font-bold text-[#4F46E5]">View all</Link>
+                            <div className="mb-1.5 flex items-center justify-between px-1">
+                              <p className="text-[13px] font-extrabold text-[#111827] min-[360px]:text-[14px]">Services</p>
+                              <Link href="/services" onClick={closeMenus} className="text-[10px] font-bold text-[#4F46E5] min-[360px]:text-[11px]">View all</Link>
                             </div>
                             <div className="grid gap-1">
                               {allServices.map((service) => {
@@ -1012,18 +1010,15 @@ export default function Navbar() {
                                     key={service.name}
                                     href={service.href}
                                     onClick={closeMenus}
-                                    className="group flex min-h-[68px] items-center gap-3 rounded-[0.9rem] px-3 py-2.5 transition-colors hover:bg-[#EEF2FF] active:bg-[#E0E7FF]"
+                                    className="group flex min-h-[50px] min-w-0 items-center gap-2.5 rounded-[0.85rem] px-2 py-2 transition-colors hover:bg-[#EEF2FF] active:bg-[#E0E7FF] min-[360px]:min-h-[54px] min-[360px]:gap-3 min-[360px]:px-3"
                                   >
-                                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[0.78rem] border border-[#E5E7F3] bg-white text-[#6F7690] transition group-hover:border-[#C7C3FF] group-hover:text-[#4F46E5]">
+                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[0.72rem] border border-[#E5E7F3] bg-white text-[#6F7690] transition group-hover:border-[#C7C3FF] group-hover:text-[#4F46E5] min-[360px]:h-10 min-[360px]:w-10 min-[360px]:rounded-[0.78rem]">
                                       <Icon size={18} strokeWidth={2} />
                                     </span>
 
                                     <span className="min-w-0 flex-1">
-                                      <span className="block text-[15px] font-extrabold tracking-[-0.02em] text-[#111827] transition-colors group-hover:text-[#4F46E5]">
+                                      <span className="block truncate text-[13px] font-extrabold tracking-[-0.02em] text-[#111827] transition-colors group-hover:text-[#4F46E5] min-[360px]:text-[14px]">
                                         {service.name}
-                                      </span>
-                                      <span className="mt-0.5 block truncate whitespace-nowrap text-[11px] font-medium leading-4 text-[#8A90A3]">
-                                        {service.description}
                                       </span>
                                     </span>
 
@@ -1035,7 +1030,8 @@ export default function Navbar() {
                                 );
                               })}
 
-                            </div>                          </div>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -1048,7 +1044,7 @@ export default function Navbar() {
                     href={link.href}
                     onClick={closeMenus}
                     aria-current={isActive ? "page" : undefined}
-                    className={`mobile-slide-link group flex items-center justify-between rounded-[1.1rem] px-4 py-4 text-[15px] font-bold transition ${
+                    className={`mobile-slide-link group flex min-w-0 items-center justify-between rounded-[1rem] px-3 py-3 text-[14px] font-bold transition min-[360px]:rounded-[1.1rem] min-[360px]:px-4 min-[360px]:py-4 min-[360px]:text-[15px] ${
                       isActive
                         ? "bg-[#EEF2FF] text-[#4F46E5] shadow-[0_10px_24px_rgba(79,70,229,0.08)]"
                         : "text-[#64748B] hover:bg-[#F8FAFF] hover:text-[#4F46E5]"
