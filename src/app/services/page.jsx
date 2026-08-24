@@ -5,19 +5,17 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import {
   FaArrowRight,
-  FaBoxes,
-  FaBullhorn,
-  FaCashRegister,
-  FaChartLine,
   FaCheckCircle,
   FaCloud,
+  FaCogs,
   FaDatabase,
+  FaGlobe,
   FaLaptopCode,
   FaMobileAlt,
   FaPuzzlePiece,
-  FaShoppingCart,
-  FaUsersCog,
-  FaWallet,
+  FaRobot,
+  FaUserTie,
+  FaWrench,
 } from "react-icons/fa";
 import { getBusinessModuleHref } from "@/utils/businessModules";
 
@@ -31,130 +29,126 @@ const heroImageUrl =
 
 const services = [
   {
-    title: "ERP System",
-    desc: "A complete business management software for departments, users, reports, approvals, inventory, finance and daily operations.",
-    category: "Business Software",
+    title: "ERP Solutions",
+    desc: "Scalable ERP solutions that connect departments, inventory, finance, purchasing, employees, approvals and business operations in one centralized system.",
+    category: "Enterprise Solutions",
     image:
       "https://images.pexels.com/photos/3182833/pexels-photo-3182833.jpeg?auto=compress&cs=tinysrgb&w=1200",
     icon: FaDatabase,
+    moduleKey: "ERP System",
   },
   {
-    title: "POS System",
-    desc: "A smart point-of-sale system for billing, sales, barcode, invoice management, daily reports and retail store control.",
-    category: "Retail Software",
-    image:
-      "https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    icon: FaCashRegister,
-  },
-  {
-    title: "Custom CRM",
-    desc: "A customer relationship system for lead management, customer records, communication tracking and sales team activity.",
-    category: "Sales Software",
+    title: "Custom Software",
+    desc: "Purpose-built software designed around your exact workflow, business rules, reporting requirements, integrations and long-term operational goals.",
+    category: "Software Engineering",
     image:
       "https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    icon: FaUsersCog,
-  },
-  {
-    title: "HR & Payroll System",
-    desc: "A ready HR and payroll software for employee records, attendance, leave, salary calculation and payroll reports.",
-    category: "HR Software",
-    image:
-      "https://images.pexels.com/photos/7821485/pexels-photo-7821485.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    icon: FaWallet,
-  },
-  {
-    title: "Inventory System",
-    desc: "A clean inventory management system for stock, purchase, supplier, branch inventory, product movement and reports.",
-    category: "Stock Software",
-    image:
-      "https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    icon: FaBoxes,
+    icon: FaCogs,
+    moduleKey: null,
   },
   {
     title: "Web Development",
-    desc: "Professional business websites with clean UI, responsive design, service pages, contact flow and strong presentation.",
-    category: "Website Service",
+    desc: "Professional, responsive and high-performing websites and web applications built with modern technologies, clean UI and conversion-focused user experiences.",
+    category: "Web Solutions",
     image:
       "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1200",
     icon: FaLaptopCode,
+    moduleKey: "Web Development",
   },
   {
-    title: "Mobile App",
-    desc: "Mobile app solutions for business operations, customers, service access, dashboard viewing and mobile-first workflows.",
-    category: "App Service",
+    title: "App Development",
+    desc: "Modern mobile applications for business operations, customer services, internal teams and digital products with reliable, mobile-first user experiences.",
+    category: "Mobile Solutions",
     image:
       "https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=1200",
     icon: FaMobileAlt,
+    moduleKey: "Mobile App",
   },
   {
-    title: "eCommerce System",
-    desc: "A complete online selling platform with products, carts, orders, customer accounts, admin panel and payment-ready flow.",
-    category: "Commerce Software",
+    title: "IT Consultancy",
+    desc: "Practical technology consulting to help you choose the right systems, improve digital processes, plan infrastructure and make better technology decisions.",
+    category: "Technology Advisory",
     image:
-      "https://images.pexels.com/photos/5632401/pexels-photo-5632401.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    icon: FaShoppingCart,
+      "https://images.pexels.com/photos/6476254/pexels-photo-6476254.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    icon: FaUserTie,
+    moduleKey: null,
   },
   {
-    title: "Social Media Marketing",
-    desc: "Digital marketing support for brand presence, campaign planning, content promotion and social media growth.",
-    category: "Marketing Service",
+    title: "IT Maintenance",
+    desc: "Ongoing technical support, system maintenance, troubleshooting, updates and performance monitoring to keep your business technology stable and secure.",
+    category: "IT Support",
     image:
-      "https://images.pexels.com/photos/6476260/pexels-photo-6476260.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    icon: FaBullhorn,
+      "https://images.pexels.com/photos/3861958/pexels-photo-3861958.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    icon: FaWrench,
+    moduleKey: null,
+  },
+  {
+    title: "AI & ML",
+    desc: "AI and machine learning solutions for intelligent automation, data-driven insights, smart assistants, prediction systems and workflow optimization.",
+    category: "Intelligent Systems",
+    image:
+      "https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    icon: FaRobot,
+    moduleKey: null,
   },
 ];
 
-const softwareModules = [
+const serviceOptions = [
   {
-    name: "ERP System",
-    desc: "Departments, reports, approvals and operations.",
+    name: "ERP Solutions",
+    desc: "Connected operations, inventory, finance and reporting.",
     icon: FaDatabase,
   },
   {
-    name: "POS System",
-    desc: "Billing, sales, invoices and retail reports.",
-    icon: FaCashRegister,
+    name: "Custom Software",
+    desc: "Tailored systems built around your exact workflow.",
+    icon: FaCogs,
   },
   {
-    name: "Custom CRM",
-    desc: "Leads, customers, follow-ups and pipeline.",
-    icon: FaUsersCog,
+    name: "Web Development",
+    desc: "Modern websites and web applications for your business.",
+    icon: FaLaptopCode,
   },
   {
-    name: "HR & Payroll",
-    desc: "Salary, attendance, leave and employee records.",
-    icon: FaWallet,
+    name: "App Development",
+    desc: "Mobile-first applications for customers and teams.",
+    icon: FaMobileAlt,
   },
   {
-    name: "Inventory System",
-    desc: "Stock, purchase, branches and product reports.",
-    icon: FaBoxes,
+    name: "IT Consultancy",
+    desc: "Technology planning, guidance and digital strategy.",
+    icon: FaUserTie,
   },
   {
-    name: "eCommerce System",
-    desc: "Products, carts, orders and online selling.",
-    icon: FaShoppingCart,
+    name: "IT Maintenance",
+    desc: "Reliable support, maintenance and system monitoring.",
+    icon: FaWrench,
+  },
+  {
+    name: "AI & ML",
+    desc: "Automation, intelligent systems and data-driven solutions.",
+    icon: FaRobot,
   },
 ];
 
 export default function ServicesPage() {
-  const [selectedModules, setSelectedModules] = useState([
-    "ERP System",
-    "POS System",
-    "Custom CRM",
+  const [selectedServices, setSelectedServices] = useState([
+    "ERP Solutions",
+    "Custom Software",
+    "Web Development",
   ]);
 
-  const selectedModuleDetails = useMemo(() => {
-    return softwareModules.filter((module) =>
-      selectedModules.includes(module.name)
+  const selectedServiceDetails = useMemo(() => {
+    return serviceOptions.filter((service) =>
+      selectedServices.includes(service.name)
     );
-  }, [selectedModules]);
+  }, [selectedServices]);
 
-  const toggleModule = (moduleName) => {
-    setSelectedModules((prev) =>
-      prev.includes(moduleName)
-        ? prev.filter((item) => item !== moduleName)
-        : [...prev, moduleName]
+  const toggleService = (serviceName) => {
+    setSelectedServices((prev) =>
+      prev.includes(serviceName)
+        ? prev.filter((item) => item !== serviceName)
+        : [...prev, serviceName]
     );
   };
 
@@ -235,7 +229,7 @@ export default function ServicesPage() {
 
       <section className="px-5 pb-24 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          {/* Header After Hero */}
+          {/* Header */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
@@ -253,9 +247,9 @@ export default function ServicesPage() {
               Our Services
             </h2>
 
-            <p className="mx-auto mt-4 max-w-3xl text-base font-medium leading-7 text-[#64748B]">
-              ERP | POS | Custom CRM | HR & Payroll | Inventory | Web
-              Development | Mobile App | eCommerce | Social Media Marketing
+            <p className="mx-auto mt-4 max-w-4xl text-base font-medium leading-7 text-[#64748B]">
+              ERP Solutions | Custom Software | Web Development | App Development
+              | IT Consultancy | IT Maintenance | AI & ML
             </p>
           </motion.div>
 
@@ -263,7 +257,10 @@ export default function ServicesPage() {
           <div className="grid gap-7 md:grid-cols-2 xl:grid-cols-3">
             {services.map((service, index) => {
               const Icon = service.icon;
-              const moduleHref = getBusinessModuleHref(service.title);
+
+              const moduleHref = service.moduleKey
+                ? getBusinessModuleHref(service.moduleKey)
+                : null;
 
               return (
                 <motion.article
@@ -272,14 +269,17 @@ export default function ServicesPage() {
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.06, duration: 0.5 }}
+                  transition={{
+                    delay: index * 0.06,
+                    duration: 0.5,
+                  }}
                   className="premium-border group relative block overflow-hidden rounded-[1.55rem] border border-[#DDD6FE] bg-[#F8F7FF] p-2 text-left transition duration-300 hover:-translate-y-1"
                 >
                   {moduleHref && (
                     <Link
                       href={moduleHref}
                       className="absolute inset-0 z-10"
-                      aria-label={`View ${service.title} module details`}
+                      aria-label={`View ${service.title} details`}
                     />
                   )}
 
@@ -320,13 +320,13 @@ export default function ServicesPage() {
                             <FaArrowRight className="-rotate-45 text-sm transition group-hover:rotate-0" />
                           </span>
                         ) : (
-                          <a
+                          <Link
                             href="/contact"
-                            className="shine-button flex h-11 w-11 items-center justify-center rounded-full border border-[#EDE9FE] bg-[#F8F7FF] text-[#4F46E5] shadow-[inset_0_1px_0_rgba(255,255,255,0.96),0_12px_28px_rgba(79,70,229,0.13)] transition hover:bg-[#4F46E5] hover:text-white"
-                            aria-label={`Request demo for ${service.title}`}
+                            className="shine-button relative z-20 flex h-11 w-11 items-center justify-center rounded-full border border-[#EDE9FE] bg-[#F8F7FF] text-[#4F46E5] shadow-[inset_0_1px_0_rgba(255,255,255,0.96),0_12px_28px_rgba(79,70,229,0.13)] transition hover:bg-[#4F46E5] hover:text-white"
+                            aria-label={`Contact us about ${service.title}`}
                           >
                             <FaArrowRight className="-rotate-45 text-sm transition group-hover:rotate-0" />
-                          </a>
+                          </Link>
                         )}
                       </div>
                     </div>
@@ -336,7 +336,40 @@ export default function ServicesPage() {
             })}
           </div>
 
-          {/* Software Module Picker */}
+          {/* Website Development Spotlight Banner */}
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            transition={{ duration: 0.55 }}
+            className="premium-border mt-14 rounded-[2rem] border border-[#DDD6FE] bg-[#F8F7FF] p-2"
+          >
+            <div className="flex flex-col items-center justify-between gap-6 rounded-[1.55rem] border border-white/80 bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] p-7 text-white shadow-[0_22px_54px_rgba(79,70,229,0.18)] sm:p-9 lg:flex-row">
+              <div className="max-w-2xl">
+                <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-white backdrop-blur-md">
+                  <FaGlobe className="text-violet-200" />
+                  Website Solutions
+                </div>
+                <h3 className="text-2xl font-bold tracking-[-0.04em] text-white sm:text-3xl lg:text-4xl">
+                  Need a Modern, High-Converting Website?
+                </h3>
+                <p className="mt-3 text-sm font-medium leading-6 text-violet-100/85 sm:text-base">
+                  From corporate brand websites and high-speed e-commerce stores to custom portals and web application modernization — explore our full web development services.
+                </p>
+              </div>
+
+              <Link
+                href="/website"
+                className="shine-button inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-white px-7 py-4 text-sm font-extrabold text-[#4F46E5] shadow-[0_12px_28px_rgba(0,0,0,0.15)] transition duration-300 hover:-translate-y-0.5 hover:bg-violet-50"
+              >
+                Explore Website Solutions
+                <FaArrowRight className="text-xs" />
+              </Link>
+            </div>
+          </motion.div>
+
+          {/* Service Picker */}
           <motion.section
             variants={fadeUp}
             initial="hidden"
@@ -350,17 +383,17 @@ export default function ServicesPage() {
                 <div className="max-w-3xl">
                   <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#DDD6FE] bg-[#EEF2FF] px-4 py-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#4F46E5]">
                     <FaPuzzlePiece className="text-[#6D28D9]" />
-                    Software Module Picker
+                    Service Picker
                   </div>
 
                   <h2 className="text-3xl font-medium leading-tight tracking-[-0.065em] text-[#111827] sm:text-4xl lg:text-5xl">
-                    Pick the software modules you need.
+                    Pick the services your business needs.
                   </h2>
 
                   <p className="mt-4 max-w-2xl text-sm font-medium leading-7 text-[#64748B] sm:text-base">
-                    Select only the software systems your business needs now.
-                    You can start with ERP, POS, CRM, HR, inventory or
-                    eCommerce and add more later.
+                    Choose the technology services that match your current
+                    goals. Start with one solution or combine multiple services
+                    for a complete digital transformation plan.
                   </p>
                 </div>
 
@@ -368,25 +401,27 @@ export default function ServicesPage() {
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-white text-2xl text-[#4F46E5] shadow-[0_12px_26px_rgba(79,70,229,0.11)]">
                     <FaPuzzlePiece />
                   </div>
+
                   <p className="mt-3 text-3xl font-extrabold tracking-[-0.065em] text-[#111827]">
-                    {selectedModules.length}
+                    {selectedServices.length}
                   </p>
+
                   <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#64748B]">
-                    Selected Software
+                    Selected Services
                   </p>
                 </div>
               </div>
 
               <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {softwareModules.map((module) => {
-                  const Icon = module.icon;
-                  const selected = selectedModules.includes(module.name);
+                {serviceOptions.map((service) => {
+                  const Icon = service.icon;
+                  const selected = selectedServices.includes(service.name);
 
                   return (
                     <button
-                      key={module.name}
+                      key={service.name}
                       type="button"
-                      onClick={() => toggleModule(module.name)}
+                      onClick={() => toggleService(service.name)}
                       className={`group rounded-[1.25rem] border p-4 text-left transition hover:-translate-y-0.5 ${
                         selected
                           ? "border-[#A78BFA] bg-[#EEF2FF] shadow-[0_14px_28px_rgba(79,70,229,0.12)]"
@@ -406,13 +441,15 @@ export default function ServicesPage() {
 
                         <span>
                           <span className="flex items-center gap-2 text-sm font-extrabold text-[#111827]">
-                            {module.name}
+                            {service.name}
+
                             {selected && (
                               <FaCheckCircle className="text-xs text-[#6D28D9]" />
                             )}
                           </span>
+
                           <span className="mt-1 block text-xs font-medium leading-5 text-[#64748B]">
-                            {module.desc}
+                            {service.desc}
                           </span>
                         </span>
                       </div>
@@ -426,32 +463,35 @@ export default function ServicesPage() {
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#6D28D9]">
-                        Your Selected Software
+                        Your Selected Services
                       </p>
 
                       <span className="rounded-full bg-white px-3 py-1.5 text-xs font-extrabold text-[#4F46E5] shadow-[0_8px_18px_rgba(79,70,229,0.08)]">
-                        {selectedModules.length} Selected
+                        {selectedServices.length} Selected
                       </span>
                     </div>
 
                     <div className="mt-4 flex max-w-full flex-wrap gap-2">
-                      {selectedModuleDetails.length > 0 ? (
-                        selectedModuleDetails.map((module) => {
-                          const Icon = module.icon;
+                      {selectedServiceDetails.length > 0 ? (
+                        selectedServiceDetails.map((service) => {
+                          const Icon = service.icon;
 
                           return (
                             <span
-                              key={module.name}
+                              key={service.name}
                               className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#DDD6FE] bg-white px-3 py-2 text-xs font-bold text-[#475569]"
                             >
                               <Icon className="shrink-0 text-[#4F46E5]" />
-                              <span className="truncate">{module.name}</span>
+
+                              <span className="truncate">
+                                {service.name}
+                              </span>
                             </span>
                           );
                         })
                       ) : (
                         <span className="text-sm font-semibold text-[#64748B]">
-                          Select at least one software module.
+                          Select at least one service.
                         </span>
                       )}
                     </div>
@@ -461,9 +501,9 @@ export default function ServicesPage() {
                 <div className="mt-5 flex justify-start border-t border-[#EDE9FE] pt-5 sm:justify-end">
                   <Link
                     href="/contact"
-                    className="shine-button inline-flex w-full shrink-0 items-center justify-center gap-3 rounded-full bg-[#4F46E5] px-7 py-3.5 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-[#4338CA] sm:w-auto sm:min-w-[170px]"
+                    className="shine-button inline-flex w-full shrink-0 items-center justify-center gap-3 rounded-full bg-[#4F46E5] px-7 py-3.5 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-[#4338CA] sm:w-auto sm:min-w-[190px]"
                   >
-                    Request Demo
+                    Request Consultation
                     <FaArrowRight className="shrink-0 text-xs" />
                   </Link>
                 </div>

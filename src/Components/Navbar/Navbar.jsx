@@ -28,6 +28,7 @@ import {
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "Services", href: "/services", dropdown: true },
+  { name: "Website", href: "/website" },
   { name: "About", href: "/about" },
   { name: "Blogs", href: "/blogs" },
   { name: "Contact Us", href: "/contact" },
@@ -51,7 +52,7 @@ const serviceGroups = [
       },
       {
         name: "Web Development",
-        href: "/services#web-development",
+        href: "/website",
         description: "Fast, modern and scalable websites for businesses and brands.",
         icon: Globe2,
       },

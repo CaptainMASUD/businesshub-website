@@ -13,18 +13,19 @@ import {
 const quickLinks = [
   { name: "Home", href: "/" },
   { name: "Services", href: "/services" },
+  { name: "Website", href: "/website" },
   { name: "About", href: "/about" },
   { name: "Blogs", href: "/blogs" },
   { name: "Contact Us", href: "/contact" },
 ];
 
 const services = [
-  "ERP Software",
-  "CRM System",
-  "Inventory POS",
-  "Payroll Solution",
-  "Accounting Tools",
-  "Website Design",
+  { name: "ERP Software", href: "/products" },
+  { name: "CRM System", href: "/business-module?module=crm#crm" },
+  { name: "Inventory POS", href: "/business-module?module=inventory-pos#inventory-pos" },
+  { name: "Payroll Solution", href: "/business-module?module=payroll#payroll" },
+  { name: "Accounting Tools", href: "/business-module?module=accounting#accounting" },
+  { name: "Website Design", href: "/website" },
 ];
 
 const socials = [
@@ -98,48 +99,55 @@ export default function Footer() {
           left: 0;
           bottom: -4px;
           width: 0;
-          height: 1px;
-          background: #C084FC;
-          transition: width 0.28s ease;
+          height: 2px;
+          border-radius: 9999px;
+          background: linear-gradient(90deg, #C084FC, #A855F7);
+          transition: width 0.25s ease;
         }
 
-        .group:hover .footer-link-text::after {
+        .footer-link-text:hover::after {
           width: 100%;
+        }
+
+        .footer-scroll-btn {
+          box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.24),
+            0 12px 28px rgba(168, 85, 247, 0.35);
         }
       `}</style>
 
-      {/* Main Footer */}
-      <div className="footer-bg border-t border-white/10 px-5 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.25fr_0.75fr_0.85fr_1.25fr] lg:gap-12">
-            {/* Brand */}
-            <div>
-              <Link href="/" className="group flex w-fit items-center gap-3">
-                <div className="flex h-[58px] w-[58px] shrink-0 items-center justify-center overflow-hidden rounded-full border border-violet-300/20 bg-white shadow-[0_18px_38px_rgba(0,0,0,0.30)] transition duration-300 group-hover:scale-[1.03] sm:h-[64px] sm:w-[64px]">
+      {/* Main Footer Container */}
+      <div className="footer-bg relative">
+        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-6 sm:py-16 lg:px-8">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            {/* Brand Column */}
+            <div className="lg:pr-4">
+              <Link href="/" className="inline-flex items-center gap-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-violet-200/20 bg-white/10 p-2 shadow-[0_12px_26px_rgba(0,0,0,0.22)] backdrop-blur-md">
                   <img
-                    src="/assets/logo/logo.png"
+                    src="/icon.png"
                     alt="Business Hub BD Logo"
-                    className="h-[46px] w-[46px] rounded-full object-contain sm:h-[52px] sm:w-[52px]"
+                    className="h-full w-full object-contain"
                   />
                 </div>
 
-                <div className="min-w-0">
-                  <h3 className="text-xl font-extrabold leading-none tracking-[-0.05em] text-white">
+                <div>
+                  <span className="block text-xl font-extrabold tracking-[-0.04em] text-white">
                     Business Hub BD
-                  </h3>
-                  <p className="mt-1 text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#C4B5FD]">
-                    IT Solutions
-                  </p>
+                  </span>
+                  <span className="block text-[11px] font-bold uppercase tracking-[0.24em] text-[#C084FC]">
+                    Software & Business Solutions
+                  </span>
                 </div>
               </Link>
 
-              <p className="mt-6 max-w-md text-sm font-medium leading-7 text-violet-100/68 sm:text-[15px]">
-                We build clean digital systems that help companies manage
-                customers, sales, inventory, finance, HR and online growth from
-                one smart place.
+              <p className="mt-5 text-sm font-medium leading-7 text-violet-100/68">
+                Building practical ERP, CRM, POS, Payroll, website, and digital
+                systems for companies ready to scale with clarity.
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              {/* Social Icons */}
+              <div className="mt-6 flex flex-wrap gap-2.5">
                 {socials.map((social) => {
                   const Icon = social.icon;
 
@@ -188,12 +196,12 @@ export default function Footer() {
               <nav className="grid gap-3">
                 {services.map((service) => (
                   <Link
-                    key={service}
-                    href="/services"
+                    key={service.name}
+                    href={service.href}
                     className="group flex w-fit items-center gap-3 text-sm font-semibold text-violet-100/52 transition hover:text-white"
                   >
                     <span className="h-1.5 w-1.5 rounded-full bg-[#C084FC]/60 transition group-hover:bg-[#C084FC] group-hover:shadow-[0_0_0_5px_rgba(192,132,252,0.13)]" />
-                    <span className="footer-link-text">{service}</span>
+                    <span className="footer-link-text">{service.name}</span>
                   </Link>
                 ))}
               </nav>
@@ -265,29 +273,28 @@ export default function Footer() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-violet-200/10 bg-[#070311] px-5 py-5 sm:px-6 lg:px-8">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 text-center text-xs font-medium text-violet-100/42 sm:flex-row sm:items-center sm:justify-between sm:text-left sm:text-sm">
-          <p>{"\u00a9"} 2026 Business Hub BD. All rights reserved.</p>
+      <div className="border-t border-violet-200/10 bg-[#08040F] px-5 py-6 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-xs font-semibold text-violet-100/40 sm:flex-row">
+          <p>{"©"} 2026 Business Hub BD. All rights reserved.</p>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:justify-end sm:gap-5">
+          <div className="flex flex-wrap items-center gap-6">
             <Link
               href="/privacy-policy"
               className="transition hover:text-white"
             >
               Privacy Policy
             </Link>
-
             <Link href="/terms" className="transition hover:text-white">
-              Terms
+              Terms of Service
             </Link>
-
-            <Link
-              href="#site-top"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-violet-200/12 bg-white/[0.06] text-violet-100/70 transition hover:-translate-y-0.5 hover:border-[#C084FC]/70 hover:bg-[#7C3AED] hover:text-white hover:shadow-[0_14px_30px_rgba(168,85,247,0.28)]"
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="footer-scroll-btn flex h-9 w-9 items-center justify-center rounded-full bg-[#7C3AED] text-white transition duration-300 hover:-translate-y-1 hover:bg-[#6D28D9]"
               aria-label="Back to top"
             >
               <FaArrowUp />
-            </Link>
+            </button>
           </div>
         </div>
       </div>

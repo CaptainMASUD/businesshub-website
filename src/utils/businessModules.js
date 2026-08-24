@@ -39,6 +39,21 @@ export function getBusinessModuleTargetId(label) {
 }
 
 export function getBusinessModuleHref(label) {
+  const key = String(label || "")
+    .trim()
+    .toLowerCase()
+    .replace(/&/g, "and");
+
+  if (
+    key === "web development" ||
+    key === "website" ||
+    key === "websites" ||
+    key === "web design" ||
+    key === "website design"
+  ) {
+    return "/website";
+  }
+
   const targetId = getBusinessModuleTargetId(label);
 
   if (!targetId) return null;
