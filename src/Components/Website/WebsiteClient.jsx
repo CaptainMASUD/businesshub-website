@@ -59,7 +59,7 @@ const websiteTypes = [
   },
   {
     title: "Campaign Landing Pages",
-    desc: "Fast, focused landing experiences built to turn ad traffic into enquiries, demos, registrations or purchases.",
+    desc: "Fast, focused landing experiences, built to turn ad traffic into enquiries, demos, registrations or purchases.",
     icon: FaArrowTrendUp,
     meta: "Campaign + conversion",
   },
